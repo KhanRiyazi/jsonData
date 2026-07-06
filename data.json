@@ -1,0 +1,3315 @@
+{
+    "_comment": "=====================================================================",
+    "_comment2": "DATA SCIENCE LEARNING SYSTEM — SENIOR ENGINEER EDITION (v5.0)          ",
+    "_comment3": "This JSON powers the dashboard. It is designed to be both human-      ",
+    "_comment4": "readable and machine-usable, with rich annotations for every skill,   ",
+    "_comment5": "module, resource, and capstone.                                      ",
+    "_comment6": "v5.0 adds: Feature Engineering & Time Series, NLP, Generative AI/LLM  ",
+    "_comment7": "track, BI & Reporting (Power BI/Excel) track, A/B Testing, and Data   ",
+    "_comment8": "Ethics — closing the gaps between the classical ML curriculum and     ",
+    "_comment9": "what data teams actually use day-to-day in 2026.                      ",
+    "_comment10": "=====================================================================",
+    "meta": {
+        "title": "Data Science LMS — Senior Engineer Track",
+        "description": "A rigorous, production-oriented curriculum covering everything from Python foundations to MLOps, deep learning, generative AI, and deployment. Each module includes definitions, examples, notes, prerequisites, objectives, key concepts, and resources; each phase ends in a capstone project.",
+        "version": "5.0",
+        "last_updated": "2026-07-05",
+        "author": "Da Vinci Resolution",
+        "schema_version": "5.0",
+        "changelog": [
+            "v5.0: Added feature-engineering & time-series module to ML phase; added NLP module to Advanced DL; added new Generative AI & LLMs phase; added new BI & Reporting phase (Power BI, Excel); added A/B Testing module to Practice; added Data Ethics module to Community.",
+            "v4.0: Original senior-engineer curriculum — foundations through MLOps and deployment."
+        ],
+        "learning_paths": [
+            {
+                "id": "ml-engineer",
+                "name": "Machine Learning Engineer",
+                "description": "Focus on building, deploying, and monitoring models in production.",
+                "phase_sequence": [
+                    "foundations",
+                    "tooling",
+                    "data-wrangle",
+                    "sql",
+                    "ml",
+                    "deep-learning",
+                    "genai",
+                    "mlops",
+                    "deployment",
+                    "practice",
+                    "community"
+                ]
+            },
+            {
+                "id": "data-analyst",
+                "name": "Data Analyst",
+                "description": "Emphasis on SQL, data manipulation, visualization, BI tooling, and communication.",
+                "phase_sequence": [
+                    "foundations",
+                    "tooling",
+                    "data-wrangle",
+                    "sql",
+                    "visualization",
+                    "bi-tools",
+                    "math-stats",
+                    "practice",
+                    "community"
+                ]
+            },
+            {
+                "id": "research-scientist",
+                "name": "Research Scientist",
+                "description": "Deep theoretical foundation with heavy focus on math, stats, and advanced DL.",
+                "phase_sequence": [
+                    "foundations",
+                    "math-stats",
+                    "data-wrangle",
+                    "ml",
+                    "deep-learning",
+                    "advanced-dl",
+                    "genai",
+                    "practice",
+                    "community"
+                ]
+            },
+            {
+                "id": "genai-engineer",
+                "name": "Generative AI / LLM Engineer",
+                "description": "A fast-track path for people who already know some Python and want to go straight into building with large language models.",
+                "phase_sequence": [
+                    "foundations",
+                    "tooling",
+                    "data-wrangle",
+                    "ml",
+                    "deep-learning",
+                    "advanced-dl",
+                    "genai",
+                    "deployment",
+                    "community"
+                ]
+            }
+        ]
+    },
+    "skills": [
+        {
+            "id": "python-syntax",
+            "name": "Python Syntax",
+            "category": "Programming",
+            "definition": "The set of rules that defines the structure of a Python program. It covers how to write statements, expressions, and control flow using proper indentation, keywords, and operators.",
+            "examples": "```python\n# Variables and data types\nname = \"Alice\"\nage = 30\nis_student = True\n\n# Conditional\nif age >= 18:\n    print(f\"{name} is an adult.\")\nelse:\n    print(f\"{name} is a minor.\")\n\n# Loop\nfor i in range(3):\n    print(f\"Count: {i}\")\n```",
+            "notes": "Indentation is mandatory — it defines code blocks. Use 4 spaces per PEP 8. Python is dynamically typed.",
+            "related_resources": [
+                "r01",
+                "r02"
+            ]
+        },
+        {
+            "id": "python-idioms",
+            "name": "Idiomatic Python",
+            "category": "Programming",
+            "definition": "Writing Python code that follows common patterns, best practices, and conventions that experienced Python developers use.",
+            "examples": "```python\n# List comprehension\nsquares = [x**2 for x in range(10)]\n\n# Use `with` for resource management\nwith open('file.txt') as f:\n    data = f.read()\n```",
+            "notes": "Read PEP 8 and use `black` + `flake8` to enforce style.",
+            "related_resources": [
+                "r04",
+                "r05"
+            ]
+        },
+        {
+            "id": "version-control",
+            "name": "Git & Version Control",
+            "category": "Tooling",
+            "definition": "System for tracking changes, enabling collaboration and history.",
+            "examples": "```bash\ngit init\ngit add .\ngit commit -m \"Initial commit\"\ngit push\n```",
+            "notes": "Master branching and merging; use `.gitignore`.",
+            "related_resources": [
+                "r11",
+                "r12"
+            ]
+        },
+        {
+            "id": "environment-setup",
+            "name": "Environment Setup",
+            "category": "Tooling",
+            "definition": "Isolated Python environments for reproducibility.",
+            "examples": "```bash\nconda create -n myenv python=3.9\nconda activate myenv\n```",
+            "notes": "Export environment with `conda env export > environment.yml`.",
+            "related_resources": [
+                "r06"
+            ]
+        },
+        {
+            "id": "jupyter-notebooks",
+            "name": "Notebooks",
+            "category": "Tooling",
+            "definition": "Interactive, web-based environment for exploratory data science.",
+            "examples": "```python\n# In a Jupyter cell\nimport pandas as pd\ndf = pd.read_csv('data.csv')\ndf.head()\n```",
+            "notes": "Use JupyterLab; keyboard shortcuts save time.",
+            "related_resources": [
+                "r07",
+                "r08",
+                "r09"
+            ]
+        },
+        {
+            "id": "numpy-arrays",
+            "name": "NumPy Arrays",
+            "category": "Data Manipulation",
+            "definition": "Homogeneous multidimensional arrays for fast numerical computations.",
+            "examples": "```python\nimport numpy as np\narr = np.array([1, 2, 3])\narr * 2\n```",
+            "notes": "Vectorized operations are much faster than loops.",
+            "related_resources": [
+                "r13",
+                "r14"
+            ]
+        },
+        {
+            "id": "pandas-dataframes",
+            "name": "pandas DataFrames",
+            "category": "Data Manipulation",
+            "definition": "Two-dimensional labeled data structure for data wrangling.",
+            "examples": "```python\nimport pandas as pd\ndf = pd.DataFrame({'A': [1, 2, 3]})\ndf['A'] > 1\n```",
+            "notes": "Use `.copy()` to avoid chained assignment issues.",
+            "related_resources": [
+                "r15",
+                "r16"
+            ]
+        },
+        {
+            "id": "data-cleaning",
+            "name": "Data Cleaning",
+            "category": "Data Manipulation",
+            "definition": "Detect and correct corrupt or inaccurate data.",
+            "examples": "```python\ndf.dropna()\ndf.fillna(df.mean())\n```",
+            "notes": "Always inspect data with `info()` and `describe()`.",
+            "related_resources": [
+                "r17"
+            ]
+        },
+        {
+            "id": "feature-engineering",
+            "name": "Feature Engineering",
+            "category": "Data Manipulation",
+            "definition": "The process of using domain knowledge to create new input variables from raw data that make machine learning algorithms work better — encoding categoricals, scaling, binning, creating interaction terms, and extracting datetime features.",
+            "examples": "```python\nfrom sklearn.preprocessing import StandardScaler, OneHotEncoder\n\n# Datetime features\ndf['day_of_week'] = df['date'].dt.dayofweek\ndf['is_weekend'] = df['day_of_week'].isin([5, 6]).astype(int)\n\n# Interaction term\ndf['price_per_sqft'] = df['price'] / df['sqft']\n```",
+            "notes": "Good features usually beat a fancier model. Always fit scalers/encoders on the training set only to avoid leakage.",
+            "related_resources": [
+                "r59",
+                "r60"
+            ]
+        },
+        {
+            "id": "time-series",
+            "name": "Time Series Analysis & Forecasting",
+            "category": "Machine Learning",
+            "definition": "Techniques for analysing data points collected over time, including decomposition (trend/seasonality/residual), stationarity testing, and forecasting with classical (ARIMA) and modern (Prophet, gradient-boosted) methods.",
+            "examples": "```python\nfrom statsmodels.tsa.seasonal import seasonal_decompose\nresult = seasonal_decompose(series, model='additive', period=12)\nresult.plot()\n```",
+            "notes": "Never shuffle time series data when splitting train/test — always split chronologically.",
+            "related_resources": [
+                "r61",
+                "r62"
+            ]
+        },
+        {
+            "id": "viz-matplotlib",
+            "name": "Matplotlib",
+            "category": "Visualization",
+            "definition": "Foundational plotting library.",
+            "examples": "```python\nimport matplotlib.pyplot as plt\nplt.plot(x, y)\n```",
+            "notes": "Use object-oriented API (`fig, ax`).",
+            "related_resources": [
+                "r18"
+            ]
+        },
+        {
+            "id": "viz-seaborn",
+            "name": "Seaborn / Statistical Plots",
+            "category": "Visualization",
+            "definition": "High-level interface for statistical graphics.",
+            "examples": "```python\nimport seaborn as sns\nsns.violinplot(data=df)\n```",
+            "notes": "Works seamlessly with pandas DataFrames.",
+            "related_resources": [
+                "r19"
+            ]
+        },
+        {
+            "id": "viz-interactive",
+            "name": "Interactive Dashboards",
+            "category": "Visualization",
+            "definition": "Zoomable, hoverable visualizations.",
+            "examples": "```python\nimport plotly.express as px\nfig = px.scatter(df, x='a', y='b')\nfig.show()\n```",
+            "notes": "Plotly Express is great for quick interactive charts.",
+            "related_resources": [
+                "r20"
+            ]
+        },
+        {
+            "id": "powerbi",
+            "name": "Power BI",
+            "category": "BI & Reporting",
+            "definition": "Microsoft's business intelligence platform for building interactive reports and dashboards on top of data models, using DAX for calculated measures and Power Query for data transformation.",
+            "examples": "```DAX\nTotal Revenue = SUM(Sales[Amount])\nYoY Growth % = \nDIVIDE(\n    [Total Revenue] - CALCULATE([Total Revenue], SAMEPERIODLASTYEAR('Date'[Date])),\n    CALCULATE([Total Revenue], SAMEPERIODLASTYEAR('Date'[Date]))\n)\n```",
+            "notes": "Model your data with a proper star schema (fact + dimension tables) before writing DAX — most performance problems come from a flat, un-modeled dataset.",
+            "related_resources": [
+                "r63",
+                "r64"
+            ]
+        },
+        {
+            "id": "excel-analytics",
+            "name": "Advanced Excel for Analytics",
+            "category": "BI & Reporting",
+            "definition": "Using Excel's formulas, PivotTables, Power Query, and Power Pivot for data analysis, cleaning, and reporting at a professional level.",
+            "examples": "```excel\n=XLOOKUP(A2, Products[ID], Products[Name])\n=SUMIFS(Sales[Amount], Sales[Region], \"West\", Sales[Year], 2026)\n```",
+            "notes": "Learn XLOOKUP over VLOOKUP, and Power Query for anything involving cleaning or combining multiple files — it beats manual formulas for reproducibility.",
+            "related_resources": [
+                "r65"
+            ]
+        },
+        {
+            "id": "probability",
+            "name": "Probability",
+            "category": "Math & Stats",
+            "definition": "Quantifies uncertainty — foundation for ML.",
+            "examples": "```python\nnp.random.choice(['H','T'], size=1000)\n```",
+            "notes": "Understand Bayes' theorem and law of large numbers.",
+            "related_resources": [
+                "r21",
+                "r23"
+            ]
+        },
+        {
+            "id": "statistics",
+            "name": "Statistics",
+            "category": "Math & Stats",
+            "definition": "Collection, analysis, interpretation of data.",
+            "examples": "```python\nfrom scipy import stats\nstats.ttest_ind(a, b)\n```",
+            "notes": "Correlation ≠ causation.",
+            "related_resources": [
+                "r21",
+                "r23"
+            ]
+        },
+        {
+            "id": "linear-algebra",
+            "name": "Linear Algebra",
+            "category": "Math & Stats",
+            "definition": "Vectors, matrices, linear transformations — language of ML.",
+            "examples": "```python\nA = np.array([[1,2],[3,4]])\nnp.linalg.inv(A)\n```",
+            "notes": "Master matrix multiplication, eigenvalues, SVD.",
+            "related_resources": [
+                "r22"
+            ]
+        },
+        {
+            "id": "applied-stats",
+            "name": "Applied / Inferential Stats",
+            "category": "Math & Stats",
+            "definition": "Hypothesis testing, regression, ANOVA — applying stats to real data.",
+            "examples": "```python\nimport statsmodels.api as sm\nmodel = sm.OLS(y, X).fit()\n```",
+            "notes": "Check model assumptions: linearity, normality, homoscedasticity.",
+            "related_resources": [
+                "r24"
+            ]
+        },
+        {
+            "id": "ab-testing",
+            "name": "A/B Testing & Experiment Design",
+            "category": "Math & Stats",
+            "definition": "The practice of designing controlled experiments — defining a hypothesis, sample size, randomisation, and significance test — to attribute an observed effect to a specific change with statistical confidence.",
+            "examples": "```python\nfrom statsmodels.stats.power import NormalIndPower\nanalysis = NormalIndPower()\nn = analysis.solve_power(effect_size=0.2, alpha=0.05, power=0.8)\n```",
+            "notes": "Decide your sample size and success metric before running the test, not after — peeking at results early inflates false positives.",
+            "related_resources": [
+                "r66",
+                "r67"
+            ]
+        },
+        {
+            "id": "sql",
+            "name": "SQL",
+            "category": "Databases",
+            "definition": "Structured Query Language for relational databases.",
+            "examples": "```sql\nSELECT * FROM users WHERE age > 18;\n```",
+            "notes": "Learn JOIN, GROUP BY, window functions.",
+            "related_resources": [
+                "r25",
+                "r26",
+                "r27"
+            ]
+        },
+        {
+            "id": "ml-fundamentals",
+            "name": "ML Fundamentals",
+            "category": "Machine Learning",
+            "definition": "Core ML concepts: supervised/unsupervised, overfitting, bias-variance.",
+            "examples": "```python\nfrom sklearn.model_selection import train_test_split\n```",
+            "notes": "Never use test data for model selection.",
+            "related_resources": [
+                "r28",
+                "r29",
+                "r30"
+            ]
+        },
+        {
+            "id": "model-evaluation",
+            "name": "Model Selection & Evaluation",
+            "category": "Machine Learning",
+            "definition": "Choosing the right model and metrics.",
+            "examples": "```python\nfrom sklearn.model_selection import GridSearchCV\n```",
+            "notes": "Use cross-validation; accuracy is not always the right metric.",
+            "related_resources": [
+                "r31"
+            ]
+        },
+        {
+            "id": "neural-networks",
+            "name": "Neural Networks",
+            "category": "Deep Learning",
+            "definition": "Layered, learnable non-linear functions.",
+            "examples": "```python\nfrom tensorflow.keras import layers\nmodel = Sequential([...])\n```",
+            "notes": "Start simple, add complexity gradually.",
+            "related_resources": [
+                "r33"
+            ]
+        },
+        {
+            "id": "tensorflow",
+            "name": "TensorFlow",
+            "category": "Deep Learning",
+            "definition": "Google's framework for DL.",
+            "examples": "```python\nimport tensorflow as tf\n```",
+            "notes": "TF 2.x uses eager execution.",
+            "related_resources": [
+                "r32"
+            ]
+        },
+        {
+            "id": "pytorch",
+            "name": "PyTorch",
+            "category": "Deep Learning",
+            "definition": "Meta's dynamic computation graph framework.",
+            "examples": "```python\nimport torch\n```",
+            "notes": "Research-friendly; use Lightning for production.",
+            "related_resources": [
+                "r34",
+                "r35"
+            ]
+        },
+        {
+            "id": "nlp-basics",
+            "name": "Natural Language Processing Basics",
+            "category": "Deep Learning",
+            "definition": "Techniques for processing and understanding text: tokenization, embeddings, sequence models, and using pre-trained transformer models for tasks like classification, NER, and summarization.",
+            "examples": "```python\nfrom transformers import AutoTokenizer, AutoModel\ntok = AutoTokenizer.from_pretrained('bert-base-uncased')\ntokens = tok('Data science is fun', return_tensors='pt')\n```",
+            "notes": "Start with a pre-trained model and fine-tune rather than training a language model from scratch — it's rarely worth it outside of research.",
+            "related_resources": [
+                "r56",
+                "r68"
+            ]
+        },
+        {
+            "id": "prompt-engineering",
+            "name": "Prompt Engineering",
+            "category": "Generative AI",
+            "definition": "The practice of designing inputs to large language models to reliably produce a desired output — including instructions, few-shot examples, and structured output formats.",
+            "examples": "```text\nSystem: You are a data-cleaning assistant. Return only valid JSON.\nUser: Extract the name and age from: \"Rizwan, 34 years old\"\nAssistant: {\"name\": \"Rizwan\", \"age\": 34}\n```",
+            "notes": "Be explicit and give examples — models follow well-specified formats much more reliably than vague instructions.",
+            "related_resources": [
+                "r69"
+            ]
+        },
+        {
+            "id": "genai-llms",
+            "name": "Generative AI & LLM Applications",
+            "category": "Generative AI",
+            "definition": "Building applications on top of large language models: retrieval-augmented generation (RAG), tool use / function calling, agentic workflows, and fine-tuning or adapting open models.",
+            "examples": "```python\nimport anthropic\nclient = anthropic.Anthropic()\nresponse = client.messages.create(\n    model=\"claude-sonnet-4-6\",\n    max_tokens=500,\n    messages=[{\"role\": \"user\", \"content\": \"Summarize this dataset's key trends.\"}]\n)\n```",
+            "notes": "RAG is usually the right first move before fine-tuning — it's cheaper, easier to update, and more transparent about sources.",
+            "related_resources": [
+                "r70",
+                "r71"
+            ]
+        },
+        {
+            "id": "kaggle-practice",
+            "name": "Competitive Practice",
+            "category": "Applied Practice",
+            "definition": "Applying skills on real, messy datasets with a leaderboard.",
+            "examples": "Kaggle Titanic, House Prices, etc.",
+            "notes": "Focus on learning, not just ranking.",
+            "related_resources": [
+                "r36",
+                "r37"
+            ]
+        },
+        {
+            "id": "real-datasets",
+            "name": "Working with Real Datasets",
+            "category": "Applied Practice",
+            "definition": "Handling imperfect data from various sources.",
+            "examples": "Kaggle Datasets, UCI, Google Dataset Search.",
+            "notes": "Document data sources and transformations.",
+            "related_resources": [
+                "r38",
+                "r39",
+                "r40"
+            ]
+        },
+        {
+            "id": "certification",
+            "name": "Formal Certification",
+            "category": "Career",
+            "definition": "Recognized credentials to validate skills.",
+            "examples": "IBM, Google, AWS certifications.",
+            "notes": "Choose certifications aligned with your career path.",
+            "related_resources": [
+                "r41",
+                "r42",
+                "r43"
+            ]
+        },
+        {
+            "id": "communication",
+            "name": "Communicating Results",
+            "category": "Career",
+            "definition": "Translating technical work into actionable insights.",
+            "examples": "Dashboards, presentations, blog posts.",
+            "notes": "Communication is often more important than technical skill.",
+            "related_resources": [
+                "r44",
+                "r45",
+                "r46",
+                "r47"
+            ]
+        },
+        {
+            "id": "data-ethics",
+            "name": "Data Ethics & Responsible AI",
+            "category": "Career",
+            "definition": "Understanding and mitigating bias, privacy risk, and unintended harm in data collection, model training, and deployment.",
+            "examples": "Auditing a model's error rate across demographic subgroups before shipping it; documenting a dataset's provenance and consent basis.",
+            "notes": "Treat ethics review as part of the project timeline, not an afterthought bolted on after deployment.",
+            "related_resources": [
+                "r72"
+            ]
+        },
+        {
+            "id": "mlops",
+            "name": "MLOps Fundamentals",
+            "category": "MLOps",
+            "definition": "End-to-end lifecycle management of ML models: CI/CD, monitoring, retraining.",
+            "examples": "Building pipelines with TFX, Kubeflow, MLflow.",
+            "notes": "MLOps is essential for production-grade ML.",
+            "related_resources": [
+                "r48",
+                "r49",
+                "r50"
+            ]
+        },
+        {
+            "id": "deployment",
+            "name": "Model Deployment",
+            "category": "Deployment",
+            "definition": "Serving models as APIs, containers, and serverless functions.",
+            "examples": "Flask APIs, FastAPI, Docker, Kubernetes.",
+            "notes": "Learn to build and deploy RESTful APIs.",
+            "related_resources": [
+                "r51",
+                "r52",
+                "r53"
+            ]
+        },
+        {
+            "id": "big-data",
+            "name": "Big Data Processing",
+            "category": "Big Data",
+            "definition": "Distributed computing frameworks (Spark, Dask) for large-scale data.",
+            "examples": "PySpark, RDDs, DataFrames, SQL.",
+            "notes": "Spark is the industry standard for big data.",
+            "related_resources": [
+                "r54",
+                "r55"
+            ]
+        },
+        {
+            "id": "advanced-dl",
+            "name": "Advanced Deep Learning",
+            "category": "Deep Learning",
+            "definition": "Transformers, GANs, reinforcement learning, and self-supervised learning.",
+            "examples": "Hugging Face Transformers, PyTorch Lightning.",
+            "notes": "Stay current with arXiv; read research papers.",
+            "related_resources": [
+                "r56",
+                "r57",
+                "r58"
+            ]
+        }
+    ],
+    "phases": [
+        {
+            "id": "foundations",
+            "order": 1,
+            "title": "Python Foundations",
+            "goal": "Read and write correct Python before touching any data library.",
+            "prerequisites": [],
+            "objectives": [
+                "Write Python scripts using proper syntax and control flow",
+                "Understand Python's data types and built-in data structures",
+                "Write functions and modules",
+                "Read and write files",
+                "Follow PEP 8 style guidelines"
+            ],
+            "key_concepts": [
+                "Variables",
+                "Data Types",
+                "Conditionals",
+                "Loops",
+                "Functions",
+                "Modules",
+                "File I/O",
+                "PEP 8"
+            ],
+            "modules": [
+                {
+                    "id": "f-m1",
+                    "title": "Core Syntax & Setup",
+                    "description": "The official first read — variables, control flow, functions, and how the language is actually documented.",
+                    "skills": [
+                        "python-syntax"
+                    ],
+                    "prerequisites": [],
+                    "objectives": [
+                        "Install Python and run a script",
+                        "Write and use variables, conditionals, loops",
+                        "Define and call functions",
+                        "Use built-in data structures (lists, tuples, dicts)"
+                    ],
+                    "key_concepts": [
+                        "Syntax",
+                        "Indentation",
+                        "Data Types",
+                        "Conditionals",
+                        "Loops",
+                        "Functions"
+                    ],
+                    "resources": [
+                        {
+                            "id": "r01",
+                            "title": "Python.org",
+                            "url": "https://www.python.org",
+                            "type": "official-docs",
+                            "official": true,
+                            "level": "beginner",
+                            "desc": "The home base for the language — downloads, release notes, and the front door to every other official resource.",
+                            "tags": [
+                                "python",
+                                "home"
+                            ],
+                            "estimated_minutes": 15,
+                            "definition": "The official website for the Python programming language. It serves as the central hub for downloading the latest version, reading release notes, accessing documentation, and connecting with the global Python community.",
+                            "examples": "Visit python.org → Downloads → Download Python 3.x. Run `python --version` in your terminal to verify installation.",
+                            "notes": "Always download from python.org — avoid third-party installers unless you're using Anaconda for scientific computing. Check the 'New Features' section for each release to stay up to date."
+                        },
+                        {
+                            "id": "r02",
+                            "title": "Official Python Tutorial",
+                            "url": "https://docs.python.org/3/tutorial/",
+                            "type": "official-docs",
+                            "official": true,
+                            "level": "beginner",
+                            "desc": "Written by the core team as the canonical first read. Dense but precise — the fastest way to a correct mental model.",
+                            "tags": [
+                                "tutorial",
+                                "syntax"
+                            ],
+                            "estimated_minutes": 300,
+                            "definition": "The official tutorial written by the Python core development team. It provides a comprehensive yet concise introduction to Python's syntax, features, and standard library — the definitive starting point for any serious learner.",
+                            "examples": "```python\n# From the tutorial: list comprehensions\nsquares = [x**2 for x in range(10)]\nprint(squares)  # [0, 1, 4, 9, 16, 25, 36, 49, 64, 81]\n```",
+                            "notes": "Don't skip the sections on modules and packages — they're essential for structuring larger projects. The tutorial is dense, so take your time and experiment with the examples in an interactive shell."
+                        },
+                        {
+                            "id": "r03",
+                            "title": "Python Standard Library Reference",
+                            "url": "https://docs.python.org/3/library/index.html",
+                            "type": "official-docs",
+                            "official": true,
+                            "level": "intermediate",
+                            "desc": "Every built-in module explained. You will return to this more than any course.",
+                            "tags": [
+                                "stdlib",
+                                "reference"
+                            ],
+                            "estimated_minutes": 60,
+                            "definition": "The complete reference for Python's standard library — modules that come built-in with every Python installation. Covers everything from file I/O (`os`, `pathlib`) to data structures (`collections`, `heapq`) and beyond.",
+                            "examples": "```python\nimport json\nimport csv\nimport datetime\n# These are all from the standard library\n```",
+                            "notes": "Familiarize yourself with `os`, `sys`, `json`, `csv`, `datetime`, `collections`, and `itertools` — they'll cover 80% of your everyday needs. You don't need to memorize everything — just know what's available."
+                        }
+                    ]
+                },
+                {
+                    "id": "f-m2",
+                    "title": "Idiomatic Python",
+                    "description": "Move from code that works to code that reads the way experienced Python developers actually write it.",
+                    "skills": [
+                        "python-idioms"
+                    ],
+                    "prerequisites": [
+                        "python-syntax"
+                    ],
+                    "objectives": [
+                        "Write Python code that follows PEP 8",
+                        "Use list/dict comprehensions",
+                        "Use `with` statements for resource management",
+                        "Write functions with clear signatures and docstrings"
+                    ],
+                    "key_concepts": [
+                        "PEP 8",
+                        "Comprehensions",
+                        "Context Managers",
+                        "Docstrings",
+                        "Type Hints"
+                    ],
+                    "resources": [
+                        {
+                            "id": "r04",
+                            "title": "PEP 8 — Style Guide",
+                            "url": "https://peps.python.org/pep-0008/",
+                            "type": "official-docs",
+                            "official": true,
+                            "level": "beginner",
+                            "desc": "How idiomatic Python is supposed to look. Read once, then let a linter enforce it.",
+                            "tags": [
+                                "style",
+                                "formatting"
+                            ],
+                            "estimated_minutes": 30,
+                            "definition": "PEP 8 is the official style guide for Python code. It defines conventions for indentation, naming, line length, and more — ensuring that Python code across projects looks consistent and readable.",
+                            "examples": "```python\n# Good: 4 spaces for indentation, descriptive variable names\ndef calculate_average(values):\n    total = sum(values)\n    return total / len(values) if values else 0\n```",
+                            "notes": "You don't need to memorize PEP 8 — use tools like `black` (automatic formatter) and `flake8` (linter) to enforce it. Consistency matters more than any specific rule."
+                        },
+                        {
+                            "id": "r05",
+                            "title": "Real Python",
+                            "url": "https://realpython.com/tutorials/all/",
+                            "type": "blog",
+                            "official": false,
+                            "level": "beginner",
+                            "desc": "The best non-official source for going from 'it works' to 'it's idiomatic Python.'",
+                            "tags": [
+                                "tutorials",
+                                "idioms"
+                            ],
+                            "estimated_minutes": 240,
+                            "definition": "A comprehensive online platform with tutorials, articles, and courses covering Python from beginner to advanced. Known for clear explanations, real-world examples, and a focus on best practices and idiomatic Python.",
+                            "examples": "Explore their 'Pythonic Code' series and 'Writing Idiomatic Python' articles. Each tutorial includes runnable code examples and detailed explanations.",
+                            "notes": "Real Python's content is high quality and regularly updated. Many of their articles are free, and they also offer a paid subscription for full access to courses and quizzes."
+                        }
+                    ]
+                }
+            ],
+            "capstone": {
+                "title": "Build a Command-Line Tool",
+                "description": "Write a small CLI script (e.g., a file organizer or unit converter) using only the standard library.",
+                "deliverable": "A working .py script on GitHub with a README.",
+                "skills": [
+                    "python-syntax",
+                    "python-idioms"
+                ]
+            }
+        },
+        {
+            "id": "tooling",
+            "order": 2,
+            "title": "Environment & Tooling",
+            "goal": "Set up the actual workspace a data scientist works in every day.",
+            "prerequisites": [
+                "python-syntax"
+            ],
+            "objectives": [
+                "Set up a Python virtual environment (conda or venv)",
+                "Use Git for version control",
+                "Work with Jupyter notebooks",
+                "Use a modern IDE (VS Code, PyCharm)"
+            ],
+            "key_concepts": [
+                "Virtual Environments",
+                "Git",
+                "Jupyter",
+                "IDEs",
+                "Terminal"
+            ],
+            "modules": [
+                {
+                    "id": "t-m1",
+                    "title": "Local Environment",
+                    "description": "Install the scientific Python stack and get comfortable with an editor and version control.",
+                    "skills": [
+                        "environment-setup",
+                        "version-control"
+                    ],
+                    "prerequisites": [],
+                    "objectives": [
+                        "Install Anaconda or Miniconda",
+                        "Create and manage conda environments",
+                        "Install packages via conda and pip",
+                        "Set up Git and GitHub",
+                        "Use VS Code with Python extension"
+                    ],
+                    "key_concepts": [
+                        "Anaconda",
+                        "conda",
+                        "Git",
+                        "GitHub",
+                        "VS Code"
+                    ],
+                    "resources": [
+                        {
+                            "id": "r06",
+                            "title": "Anaconda Distribution Docs",
+                            "url": "https://docs.anaconda.com",
+                            "type": "official-docs",
+                            "official": true,
+                            "level": "beginner",
+                            "desc": "The standard way most data scientists install Python plus the entire scientific stack in one go.",
+                            "tags": [
+                                "anaconda",
+                                "install",
+                                "environment"
+                            ],
+                            "estimated_minutes": 45,
+                            "definition": "Anaconda is a distribution of Python that comes with over 250 pre-installed packages for data science, including NumPy, pandas, Matplotlib, and Jupyter. It includes `conda` — a powerful package and environment manager.",
+                            "examples": "```bash\nconda create -n ds-env python=3.9 pandas numpy matplotlib jupyter\nconda activate ds-env\njupyter notebook\n```",
+                            "notes": "Anaconda is great for beginners because it handles dependencies automatically. However, it's large (several GB). For a lighter alternative, use Miniconda."
+                        },
+                        {
+                            "id": "r10",
+                            "title": "VS Code Python Docs",
+                            "url": "https://code.visualstudio.com/docs/languages/python",
+                            "type": "official-docs",
+                            "official": true,
+                            "level": "beginner",
+                            "desc": "How to set up linting, debugging, and Jupyter support inside VS Code — a lighter alternative to Anaconda's own IDE.",
+                            "tags": [
+                                "vscode",
+                                "editor"
+                            ],
+                            "estimated_minutes": 45,
+                            "definition": "Official documentation for using Python in Visual Studio Code — the most popular code editor among data scientists. Covers setup for IntelliSense, linting, debugging, and running Jupyter notebooks directly inside VS Code.",
+                            "examples": "Install the Python extension from the marketplace, then open any .py or .ipynb file. You'll get auto-completion, type checking (with Pylance), and an integrated terminal.",
+                            "notes": "VS Code's Jupyter integration lets you edit notebooks as plain Python files (.py) with cell markers (# %%). This makes version control with notebooks much cleaner."
+                        },
+                        {
+                            "id": "r11",
+                            "title": "Git Official Documentation",
+                            "url": "https://git-scm.com/doc",
+                            "type": "official-docs",
+                            "official": true,
+                            "level": "beginner",
+                            "desc": "Version control is non-negotiable once your notebooks turn into a real project.",
+                            "tags": [
+                                "git",
+                                "version-control"
+                            ],
+                            "estimated_minutes": 90,
+                            "definition": "The official documentation for Git — the most widely used version control system. It covers everything from basic commands to advanced workflows. Essential reading for collaborating on data science projects.",
+                            "examples": "```bash\ngit init\ngit add .\ngit commit -m \"Initial commit\"\ngit remote add origin <url>\ngit push -u origin main\n```",
+                            "notes": "Read the 'Pro Git' book (available free on the site) — it's the best resource for mastering Git."
+                        },
+                        {
+                            "id": "r12",
+                            "title": "GitHub Docs",
+                            "url": "https://docs.github.com",
+                            "type": "official-docs",
+                            "official": true,
+                            "level": "beginner",
+                            "desc": "Where your portfolio will actually live and get seen by anyone hiring.",
+                            "tags": [
+                                "github",
+                                "portfolio"
+                            ],
+                            "estimated_minutes": 60,
+                            "definition": "The official documentation for GitHub — the largest platform for hosting, reviewing, and collaborating on code. Every data scientist should have a GitHub profile showcasing their projects.",
+                            "examples": "Create a repository, add a README.md, clone it locally, and push your first project. Learn about pull requests, issues, and GitHub Actions for automation.",
+                            "notes": "Treat your GitHub profile as your public portfolio. Keep your READMEs clear and include links to live demos (if applicable)."
+                        }
+                    ]
+                },
+                {
+                    "id": "t-m2",
+                    "title": "Cloud & Notebooks",
+                    "description": "The interactive, cell-based workflow that almost all exploratory data science actually happens in.",
+                    "skills": [
+                        "jupyter-notebooks"
+                    ],
+                    "prerequisites": [],
+                    "objectives": [
+                        "Launch and use Jupyter notebooks",
+                        "Use JupyterLab",
+                        "Run notebooks on Google Colab",
+                        "Understand cell types (code, markdown, raw)"
+                    ],
+                    "key_concepts": [
+                        "Jupyter",
+                        "JupyterLab",
+                        "Colab",
+                        "Kernel"
+                    ],
+                    "resources": [
+                        {
+                            "id": "r07",
+                            "title": "Project Jupyter Documentation",
+                            "url": "https://docs.jupyter.org/en/latest/",
+                            "type": "official-docs",
+                            "official": true,
+                            "level": "beginner",
+                            "desc": "Notebooks are where almost all exploratory data science actually happens. Learn this early.",
+                            "tags": [
+                                "jupyter",
+                                "notebooks"
+                            ],
+                            "estimated_minutes": 45,
+                            "definition": "The official documentation for Project Jupyter — the open-source project behind Jupyter Notebooks, JupyterLab, and JupyterHub. Covers everything from installation to advanced features like widgets and kernels.",
+                            "examples": "```bash\njupyter notebook\n# Or with JupyterLab\njupyter lab\n```",
+                            "notes": "JupyterLab is the modern interface and recommended over classic notebooks. Keyboard shortcuts (Shift+Enter, Esc, A/B, D,D) will make you 10x faster."
+                        },
+                        {
+                            "id": "r08",
+                            "title": "JupyterLab Documentation",
+                            "url": "https://jupyterlab.readthedocs.io/en/stable/",
+                            "type": "official-docs",
+                            "official": true,
+                            "level": "beginner",
+                            "desc": "The more powerful, IDE-like successor to the classic Jupyter Notebook interface.",
+                            "tags": [
+                                "jupyter",
+                                "ide"
+                            ],
+                            "estimated_minutes": 30,
+                            "definition": "JupyterLab is the next-generation user interface for Project Jupyter. It offers a more flexible and powerful environment than the classic notebook — with multiple tabs, file browser, terminal, and a rich extension ecosystem.",
+                            "examples": "Launch with `jupyter lab`. Explore the file browser, the extension manager, and the ability to drag and drop cells.",
+                            "notes": "JupyterLab is the recommended interface for all new projects."
+                        },
+                        {
+                            "id": "r09",
+                            "title": "Google Colab",
+                            "url": "https://colab.research.google.com",
+                            "type": "tool",
+                            "official": true,
+                            "level": "beginner",
+                            "desc": "Free, zero-setup notebooks with GPU access — useful the moment your laptop isn't powerful enough.",
+                            "tags": [
+                                "colab",
+                                "gpu",
+                                "cloud"
+                            ],
+                            "estimated_minutes": 20,
+                            "definition": "Google Colab is a free cloud-based Jupyter notebook environment that requires no setup and provides access to free GPUs and TPUs. It's integrated with Google Drive and supports sharing and collaboration.",
+                            "examples": "Visit colab.research.google.com → New Notebook → Runtime → Change runtime type → Select GPU.",
+                            "notes": "Colab sessions are limited to 12 hours of continuous use. Use `drive.mount('/content/drive')` to access files from Google Drive."
+                        }
+                    ]
+                }
+            ],
+            "capstone": {
+                "title": "Set Up a Reproducible Project",
+                "description": "Create a GitHub repo with a virtual environment, requirements.txt, .gitignore, and a clear README.",
+                "deliverable": "A public GitHub repo someone else could clone and run.",
+                "skills": [
+                    "environment-setup",
+                    "version-control"
+                ]
+            }
+        },
+        {
+            "id": "data-wrangle",
+            "order": 3,
+            "title": "Data Manipulation",
+            "goal": "Load, clean, and reshape data with NumPy and pandas.",
+            "prerequisites": [
+                "python-syntax",
+                "jupyter-notebooks"
+            ],
+            "objectives": [
+                "Perform vectorized operations with NumPy",
+                "Load, inspect, and clean data with pandas",
+                "Handle missing data and duplicates",
+                "Merge, group, and reshape DataFrames"
+            ],
+            "key_concepts": [
+                "NumPy Arrays",
+                "pandas DataFrames",
+                "Data Cleaning",
+                "GroupBy",
+                "Merging"
+            ],
+            "modules": [
+                {
+                    "id": "d-m1",
+                    "title": "NumPy Arrays",
+                    "description": "The array library every other data science tool in Python is built on top of.",
+                    "skills": [
+                        "numpy-arrays"
+                    ],
+                    "prerequisites": [],
+                    "objectives": [
+                        "Create and manipulate NumPy arrays",
+                        "Perform element-wise operations",
+                        "Use broadcasting",
+                        "Apply linear algebra functions"
+                    ],
+                    "key_concepts": [
+                        "Arrays",
+                        "Broadcasting",
+                        "Vectorization",
+                        "Linear Algebra"
+                    ],
+                    "resources": [
+                        {
+                            "id": "r13",
+                            "title": "NumPy Documentation",
+                            "url": "https://numpy.org/doc/stable/",
+                            "type": "official-docs",
+                            "official": true,
+                            "level": "beginner",
+                            "desc": "The array library every other data science tool in Python is built on top of.",
+                            "tags": [
+                                "numpy",
+                                "arrays"
+                            ],
+                            "estimated_minutes": 60,
+                            "definition": "NumPy is the fundamental package for scientific computing in Python. It provides N-dimensional array objects, tools for integrating C/C++/Fortran code, and a rich collection of mathematical functions for array manipulation.",
+                            "examples": "```python\nimport numpy as np\narr = np.array([[1, 2, 3], [4, 5, 6]])\nprint(arr.shape)\nmatrix = np.random.rand(3, 3)\neig_vals, eig_vecs = np.linalg.eig(matrix)\n```",
+                            "notes": "NumPy arrays are homogeneous. Use `dtype` to control memory usage. Vectorized operations are orders of magnitude faster than Python loops."
+                        },
+                        {
+                            "id": "r14",
+                            "title": "NumPy Quickstart Tutorial",
+                            "url": "https://numpy.org/doc/stable/user/quickstart.html",
+                            "type": "official-docs",
+                            "official": true,
+                            "level": "beginner",
+                            "desc": "The official fast on-ramp to array creation, indexing, and broadcasting.",
+                            "tags": [
+                                "numpy",
+                                "quickstart"
+                            ],
+                            "estimated_minutes": 40,
+                            "definition": "A concise, hands-on tutorial that covers the essentials of NumPy: array creation, indexing, slicing, broadcasting, and basic operations.",
+                            "examples": "```python\nA = np.array([1, 2, 3])\nB = np.array([[1], [2], [3]])\nC = A + B  # Broadcasting makes this work\n```",
+                            "notes": "The Quickstart is the best first read. Mastering broadcasting will significantly simplify your code."
+                        }
+                    ]
+                },
+                {
+                    "id": "d-m2",
+                    "title": "pandas DataFrames",
+                    "description": "The single most-used library for loading, cleaning, and reshaping tabular data.",
+                    "skills": [
+                        "pandas-dataframes"
+                    ],
+                    "prerequisites": [
+                        "numpy-arrays"
+                    ],
+                    "objectives": [
+                        "Load data from CSV, Excel, JSON",
+                        "Inspect and summarize DataFrames",
+                        "Select, filter, and sort data",
+                        "Group and aggregate data",
+                        "Merge and join DataFrames"
+                    ],
+                    "key_concepts": [
+                        "DataFrame",
+                        "Series",
+                        "Indexing",
+                        "GroupBy",
+                        "Merge",
+                        "Pivot"
+                    ],
+                    "resources": [
+                        {
+                            "id": "r15",
+                            "title": "pandas Documentation",
+                            "url": "https://pandas.pydata.org/docs/",
+                            "type": "official-docs",
+                            "official": true,
+                            "level": "beginner",
+                            "desc": "The single most-used library for loading, cleaning, and reshaping tabular data.",
+                            "tags": [
+                                "pandas",
+                                "dataframes"
+                            ],
+                            "estimated_minutes": 60,
+                            "definition": "pandas is a fast, powerful, flexible, and easy-to-use open-source data analysis and manipulation library built on top of Python.",
+                            "examples": "```python\nimport pandas as pd\ndf = pd.read_csv('data.csv')\ndf.head()\ndf.groupby('category')['value'].mean()\n```",
+                            "notes": "pandas is built on NumPy. Always use `.copy()` when you want a standalone copy of a DataFrame slice."
+                        },
+                        {
+                            "id": "r16",
+                            "title": "pandas: 10 Minutes to pandas",
+                            "url": "https://pandas.pydata.org/docs/user_guide/10min.html",
+                            "type": "official-docs",
+                            "official": true,
+                            "level": "beginner",
+                            "desc": "The official quick tour that gets you productive with DataFrames the same day.",
+                            "tags": [
+                                "pandas",
+                                "quickstart"
+                            ],
+                            "estimated_minutes": 15,
+                            "definition": "The official 10-minute introduction to pandas.",
+                            "examples": "```python\ndf = pd.DataFrame({'A': [1, 2, 3], 'B': [4, 5, 6]})\ndf[df['A'] > 1]\ndf.groupby('A').sum()\n```",
+                            "notes": "The 10-minute guide is the perfect starting point."
+                        }
+                    ]
+                },
+                {
+                    "id": "d-m3",
+                    "title": "Cleaning & Missing Data",
+                    "description": "Real datasets are never clean — this is where most of a data scientist's actual time goes.",
+                    "skills": [
+                        "data-cleaning"
+                    ],
+                    "prerequisites": [
+                        "pandas-dataframes"
+                    ],
+                    "objectives": [
+                        "Identify and handle missing values",
+                        "Remove duplicates",
+                        "Standardise data formats",
+                        "Handle outliers and inconsistencies"
+                    ],
+                    "key_concepts": [
+                        "Missing Data",
+                        "Imputation",
+                        "Outlier Detection",
+                        "Data Validation"
+                    ],
+                    "resources": [
+                        {
+                            "id": "r17",
+                            "title": "pandas User Guide: Working with Missing Data",
+                            "url": "https://pandas.pydata.org/docs/user_guide/missing_data.html",
+                            "type": "official-docs",
+                            "official": true,
+                            "level": "intermediate",
+                            "desc": "Real datasets are never clean. This is the official guide to handling the gaps correctly.",
+                            "tags": [
+                                "pandas",
+                                "cleaning"
+                            ],
+                            "estimated_minutes": 45,
+                            "definition": "The official pandas guide to handling missing data.",
+                            "examples": "```python\ndf.isna().sum()\ndf['A'] = df['A'].fillna(df['A'].median())\ndf.dropna(how='all')\n```",
+                            "notes": "There's no one-size-fits-all approach — understand why data is missing (MCAR, MAR, MNAR) before choosing a method."
+                        }
+                    ]
+                },
+                {
+                    "id": "d-m4",
+                    "title": "Feature Engineering & Time Series",
+                    "description": "Turning raw columns into the inputs a model can actually learn from, and handling data that's ordered in time.",
+                    "skills": [
+                        "feature-engineering",
+                        "time-series"
+                    ],
+                    "prerequisites": [
+                        "pandas-dataframes",
+                        "data-cleaning"
+                    ],
+                    "objectives": [
+                        "Encode categorical variables and scale numeric ones",
+                        "Engineer datetime and interaction features",
+                        "Decompose a time series into trend, seasonality, and residual",
+                        "Build a baseline forecast and evaluate it correctly"
+                    ],
+                    "key_concepts": [
+                        "Encoding",
+                        "Scaling",
+                        "Leakage",
+                        "Stationarity",
+                        "Decomposition",
+                        "Forecasting"
+                    ],
+                    "resources": [
+                        {
+                            "id": "r59",
+                            "title": "scikit-learn: Preprocessing Data",
+                            "url": "https://scikit-learn.org/stable/modules/preprocessing.html",
+                            "type": "official-docs",
+                            "official": true,
+                            "level": "intermediate",
+                            "desc": "The official reference for every standard scaling and encoding transformer in scikit-learn.",
+                            "tags": [
+                                "feature-engineering",
+                                "sklearn"
+                            ],
+                            "estimated_minutes": 60,
+                            "definition": "scikit-learn's preprocessing module provides tools for scaling, encoding, and transforming features before they're fed into a model, including StandardScaler, OneHotEncoder, and PolynomialFeatures.",
+                            "examples": "```python\nfrom sklearn.preprocessing import OneHotEncoder, StandardScaler\nfrom sklearn.compose import ColumnTransformer\n\nct = ColumnTransformer([\n    ('num', StandardScaler(), ['age', 'income']),\n    ('cat', OneHotEncoder(), ['city'])\n])\nX_transformed = ct.fit_transform(X)\n```",
+                            "notes": "Always fit transformers on the training split only, then use `.transform()` (not `.fit_transform()`) on validation/test data to avoid leakage."
+                        },
+                        {
+                            "id": "r60",
+                            "title": "Feature Engineering for Machine Learning (Kaggle Learn)",
+                            "url": "https://www.kaggle.com/learn/feature-engineering",
+                            "type": "course",
+                            "official": true,
+                            "level": "intermediate",
+                            "desc": "A short, free, hands-on course specifically about creating features that improve model performance.",
+                            "tags": [
+                                "feature-engineering",
+                                "kaggle"
+                            ],
+                            "estimated_minutes": 240,
+                            "definition": "Kaggle's Feature Engineering course covers mutual information, clustering-based features, principal component features, target encoding, and feature creation — with graded, in-browser exercises.",
+                            "examples": "The course includes exercises on the Ames Housing dataset, building features like neighborhood price statistics and PCA-derived components.",
+                            "notes": "Pair this with the Intermediate Machine Learning course — feature engineering usually moves the needle more than model choice."
+                        },
+                        {
+                            "id": "r61",
+                            "title": "statsmodels: Time Series Analysis",
+                            "url": "https://www.statsmodels.org/stable/tsa.html",
+                            "type": "official-docs",
+                            "official": true,
+                            "level": "intermediate",
+                            "desc": "The official reference for ARIMA, seasonal decomposition, and other classical time series tools in Python.",
+                            "tags": [
+                                "time-series",
+                                "statsmodels"
+                            ],
+                            "estimated_minutes": 90,
+                            "definition": "The statsmodels tsa (time series analysis) module implements classical forecasting and decomposition methods including ARIMA, SARIMAX, exponential smoothing, and seasonal decomposition.",
+                            "examples": "```python\nfrom statsmodels.tsa.arima.model import ARIMA\nmodel = ARIMA(series, order=(1, 1, 1))\nfit = model.fit()\nforecast = fit.forecast(steps=12)\n```",
+                            "notes": "Check stationarity with an ADF test before fitting ARIMA; difference the series if it isn't stationary."
+                        },
+                        {
+                            "id": "r62",
+                            "title": "Prophet Documentation",
+                            "url": "https://facebook.github.io/prophet/docs/quick_start.html",
+                            "type": "official-docs",
+                            "official": true,
+                            "level": "beginner",
+                            "desc": "A forecasting library designed to be usable by analysts without deep time-series expertise, with sensible defaults for seasonality and holidays.",
+                            "tags": [
+                                "time-series",
+                                "prophet"
+                            ],
+                            "estimated_minutes": 45,
+                            "definition": "Prophet is an open-source forecasting tool originally built by Meta. It's designed to handle trends, multiple seasonalities, and holiday effects with minimal tuning.",
+                            "examples": "```python\nfrom prophet import Prophet\nm = Prophet()\nm.fit(df)  # df needs columns 'ds' and 'y'\nfuture = m.make_future_dataframe(periods=30)\nforecast = m.predict(future)\n```",
+                            "notes": "Prophet is a great baseline, but for high-stakes forecasting compare it against a simple seasonal-naive baseline and a gradient-boosted model on lag features."
+                        }
+                    ]
+                }
+            ],
+            "capstone": {
+                "title": "Clean a Raw Dataset",
+                "description": "Take a messy public CSV, handle missing values and duplicates, engineer at least three new features, and produce a clean summary table.",
+                "deliverable": "A notebook showing before/after data quality and the features you engineered.",
+                "skills": [
+                    "pandas-dataframes",
+                    "data-cleaning",
+                    "feature-engineering"
+                ]
+            }
+        },
+        {
+            "id": "visualization",
+            "order": 4,
+            "title": "Data Visualization",
+            "goal": "Turn tables of numbers into charts that answer a question.",
+            "prerequisites": [
+                "pandas-dataframes"
+            ],
+            "objectives": [
+                "Create static plots with Matplotlib",
+                "Create statistical plots with Seaborn",
+                "Build interactive visualizations with Plotly",
+                "Design dashboards that tell a story"
+            ],
+            "key_concepts": [
+                "Matplotlib",
+                "Seaborn",
+                "Plotly",
+                "Dashboards",
+                "Storytelling"
+            ],
+            "modules": [
+                {
+                    "id": "v-m1",
+                    "title": "Matplotlib Fundamentals",
+                    "description": "The foundational plotting library — nearly every other Python chart tool builds on it.",
+                    "skills": [
+                        "viz-matplotlib"
+                    ],
+                    "prerequisites": [],
+                    "objectives": [
+                        "Create line plots, scatter plots, bar charts, histograms",
+                        "Customise axes, labels, titles, and legends",
+                        "Save figures in high resolution"
+                    ],
+                    "key_concepts": [
+                        "Figure",
+                        "Axes",
+                        "Subplots",
+                        "Styling"
+                    ],
+                    "resources": [
+                        {
+                            "id": "r18",
+                            "title": "Matplotlib Documentation",
+                            "url": "https://matplotlib.org/stable/index.html",
+                            "type": "official-docs",
+                            "official": true,
+                            "level": "beginner",
+                            "desc": "The foundational plotting library — nearly every other Python chart tool builds on it.",
+                            "tags": [
+                                "matplotlib",
+                                "charts"
+                            ],
+                            "estimated_minutes": 60,
+                            "definition": "Matplotlib is a comprehensive library for creating static, animated, and interactive visualizations in Python.",
+                            "examples": "```python\nimport matplotlib.pyplot as plt\nfig, ax = plt.subplots(figsize=(8, 4))\nax.plot(x, y, label='sin(x)')\nax.legend()\nplt.show()\n```",
+                            "notes": "Learn the object-oriented interface (`fig, ax`) rather than `plt.plot()` — it's the standard for professional work."
+                        }
+                    ]
+                },
+                {
+                    "id": "v-m2",
+                    "title": "Statistical Plots",
+                    "description": "Better defaults and less code for the kind of exploratory plots you'll make dozens of times a day.",
+                    "skills": [
+                        "viz-seaborn"
+                    ],
+                    "prerequisites": [
+                        "viz-matplotlib"
+                    ],
+                    "objectives": [
+                        "Create violin plots, box plots, pair plots, and heatmaps",
+                        "Use Seaborn's themes and colour palettes",
+                        "Combine Seaborn with Matplotlib for fine-tuning"
+                    ],
+                    "key_concepts": [
+                        "Distributions",
+                        "Relationships",
+                        "Heatmap",
+                        "Pairplot"
+                    ],
+                    "resources": [
+                        {
+                            "id": "r19",
+                            "title": "Seaborn Documentation",
+                            "url": "https://seaborn.pydata.org",
+                            "type": "official-docs",
+                            "official": true,
+                            "level": "beginner",
+                            "desc": "Statistical plotting built on Matplotlib — better defaults, less code, for exploratory analysis.",
+                            "tags": [
+                                "seaborn",
+                                "statistical-plots"
+                            ],
+                            "estimated_minutes": 45,
+                            "definition": "Seaborn is a high-level data visualization library built on Matplotlib that provides a high-level interface for drawing attractive statistical graphics.",
+                            "examples": "```python\nimport seaborn as sns\ntips = sns.load_dataset('tips')\nsns.pairplot(tips, hue='sex')\n```",
+                            "notes": "Seaborn works natively with pandas DataFrames. Use `sns.set_theme()` for the default modern style."
+                        }
+                    ]
+                },
+                {
+                    "id": "v-m3",
+                    "title": "Interactive Dashboards",
+                    "description": "Zoomable, hoverable charts for when a static image stops being enough.",
+                    "skills": [
+                        "viz-interactive"
+                    ],
+                    "prerequisites": [
+                        "viz-seaborn"
+                    ],
+                    "objectives": [
+                        "Build interactive plots with Plotly Express",
+                        "Create dashboards with Dash",
+                        "Deploy interactive applications"
+                    ],
+                    "key_concepts": [
+                        "Plotly",
+                        "Dash",
+                        "Widgets",
+                        "Deployment"
+                    ],
+                    "resources": [
+                        {
+                            "id": "r20",
+                            "title": "Plotly Python Documentation",
+                            "url": "https://plotly.com/python/",
+                            "type": "official-docs",
+                            "official": true,
+                            "level": "intermediate",
+                            "desc": "Interactive, zoomable charts — the step up once static images stop being enough for a dashboard.",
+                            "tags": [
+                                "plotly",
+                                "interactive"
+                            ],
+                            "estimated_minutes": 60,
+                            "definition": "Plotly is a graphing library that makes interactive, publication-quality graphs online.",
+                            "examples": "```python\nimport plotly.express as px\nfig = px.scatter(df, x='sepal_width', y='sepal_length', color='species')\nfig.show()\n```",
+                            "notes": "Plotly Express is the easiest way to create quick interactive plots. For complex dashboards, use Dash."
+                        }
+                    ]
+                }
+            ],
+            "capstone": {
+                "title": "Exploratory Data Analysis Report",
+                "description": "Pick a public dataset and produce five charts that each answer a distinct question about it.",
+                "deliverable": "A notebook or one-page report with charts and two sentences of interpretation each.",
+                "skills": [
+                    "viz-matplotlib",
+                    "viz-seaborn",
+                    "communication"
+                ]
+            }
+        },
+        {
+            "id": "bi-tools",
+            "order": 5,
+            "title": "BI & Reporting",
+            "goal": "Deliver insights the way most businesses actually consume them — dashboards and spreadsheets, not notebooks.",
+            "prerequisites": [
+                "pandas-dataframes"
+            ],
+            "objectives": [
+                "Model data with a star schema and write DAX measures in Power BI",
+                "Build an interactive Power BI report with slicers and drill-through",
+                "Use PivotTables, Power Query, and lookup formulas in Excel for analysis",
+                "Choose the right tool (Python vs Excel vs Power BI) for a given audience"
+            ],
+            "key_concepts": [
+                "Power BI",
+                "DAX",
+                "Power Query",
+                "Excel",
+                "PivotTables",
+                "Star Schema"
+            ],
+            "modules": [
+                {
+                    "id": "bi-m1",
+                    "title": "Power BI Fundamentals",
+                    "description": "Model, transform, and visualize data in Microsoft's BI platform.",
+                    "skills": [
+                        "powerbi"
+                    ],
+                    "prerequisites": [],
+                    "objectives": [
+                        "Import and transform data with Power Query",
+                        "Build a star-schema data model",
+                        "Write DAX measures for KPIs",
+                        "Design a report with slicers, filters, and drill-through"
+                    ],
+                    "key_concepts": [
+                        "Power Query",
+                        "Data Model",
+                        "DAX",
+                        "Report Design"
+                    ],
+                    "resources": [
+                        {
+                            "id": "r63",
+                            "title": "Microsoft Power BI Documentation",
+                            "url": "https://learn.microsoft.com/en-us/power-bi/",
+                            "type": "official-docs",
+                            "official": true,
+                            "level": "beginner",
+                            "desc": "The official, complete documentation for Power BI Desktop and Service, from first import to enterprise deployment.",
+                            "tags": [
+                                "powerbi",
+                                "microsoft"
+                            ],
+                            "estimated_minutes": 120,
+                            "definition": "Microsoft's official Power BI documentation covers data import and transformation (Power Query), data modeling, DAX formulas, report design, and publishing reports to the Power BI Service.",
+                            "examples": "```DAX\nTotal Sales = SUM(Sales[Amount])\nSales Last Year = CALCULATE([Total Sales], SAMEPERIODLASTYEAR('Date'[Date]))\n```",
+                            "notes": "Start with the 'Get Started' guided learning path, then move into the DAX and data modeling guides once you're comfortable importing and shaping data."
+                        },
+                        {
+                            "id": "r64",
+                            "title": "SQLBI — DAX and Data Modeling Guides",
+                            "url": "https://www.sqlbi.com/guides/",
+                            "type": "blog",
+                            "official": false,
+                            "level": "intermediate",
+                            "desc": "The most respected independent source for learning DAX and star-schema modeling properly, written by the authors of several Power BI reference books.",
+                            "tags": [
+                                "dax",
+                                "powerbi",
+                                "modeling"
+                            ],
+                            "estimated_minutes": 180,
+                            "definition": "SQLBI publishes free, in-depth guides and articles on DAX formulas and data modeling for Power BI, Excel Power Pivot, and Analysis Services, written by well-known Microsoft MVPs.",
+                            "examples": "Guides cover topics like calculated columns vs measures, context transition, and time intelligence functions.",
+                            "notes": "Once the official docs get you moving, SQLBI is where you go to actually understand why a DAX formula behaves the way it does."
+                        }
+                    ]
+                },
+                {
+                    "id": "bi-m2",
+                    "title": "Advanced Excel for Analytics",
+                    "description": "Push Excel past basic formulas into real analytical and reporting territory.",
+                    "skills": [
+                        "excel-analytics"
+                    ],
+                    "prerequisites": [],
+                    "objectives": [
+                        "Use lookup and aggregation formulas (XLOOKUP, SUMIFS, INDEX/MATCH)",
+                        "Build and refresh PivotTables",
+                        "Clean and combine data with Power Query in Excel",
+                        "Build simple models with Power Pivot"
+                    ],
+                    "key_concepts": [
+                        "XLOOKUP",
+                        "PivotTables",
+                        "Power Query",
+                        "Power Pivot"
+                    ],
+                    "resources": [
+                        {
+                            "id": "r65",
+                            "title": "Microsoft Excel Support & Training",
+                            "url": "https://support.microsoft.com/en-us/excel",
+                            "type": "official-docs",
+                            "official": true,
+                            "level": "beginner",
+                            "desc": "Microsoft's own training hub for every Excel feature, from basic formulas to Power Query and Power Pivot.",
+                            "tags": [
+                                "excel",
+                                "microsoft"
+                            ],
+                            "estimated_minutes": 90,
+                            "definition": "Microsoft's official Excel support and training site covers formulas, PivotTables, charts, Power Query, and Power Pivot with step-by-step articles and videos.",
+                            "examples": "```excel\n=XLOOKUP(A2, Products[ID], Products[Name])\n=SUMIFS(Sales[Amount], Sales[Region], \"West\")\n```",
+                            "notes": "If you already know pandas, Power Query's transformation steps will feel familiar — it's effectively a GUI for the same kind of cleaning pipeline."
+                        }
+                    ]
+                }
+            ],
+            "capstone": {
+                "title": "Build a Power BI Sales Dashboard",
+                "description": "Model a sample sales dataset with a star schema, write at least five DAX measures, and design a one-page report with slicers.",
+                "deliverable": "A .pbix file or screenshots plus the DAX measures used.",
+                "skills": [
+                    "powerbi",
+                    "communication"
+                ]
+            }
+        },
+        {
+            "id": "math-stats",
+            "order": 6,
+            "title": "Math & Statistics",
+            "goal": "Understand the linear algebra, probability, and stats under every model.",
+            "prerequisites": [
+                "python-syntax"
+            ],
+            "objectives": [
+                "Understand probability distributions and Bayes' theorem",
+                "Perform hypothesis testing and compute confidence intervals",
+                "Apply linear algebra concepts to data (matrix multiplication, eigenvalues)",
+                "Use Python libraries to implement statistical tests"
+            ],
+            "key_concepts": [
+                "Probability",
+                "Statistics",
+                "Linear Algebra",
+                "Hypothesis Testing",
+                "Regression"
+            ],
+            "modules": [
+                {
+                    "id": "m-m1",
+                    "title": "Probability & Statistics",
+                    "description": "Free, structured, and rigorous — the most efficient way to actually understand the stats behind the models.",
+                    "skills": [
+                        "probability",
+                        "statistics"
+                    ],
+                    "prerequisites": [],
+                    "objectives": [
+                        "Understand descriptive statistics (mean, median, variance)",
+                        "Understand probability distributions (normal, binomial, Poisson)",
+                        "Apply the central limit theorem",
+                        "Conduct hypothesis tests"
+                    ],
+                    "key_concepts": [
+                        "Descriptive Stats",
+                        "Distributions",
+                        "CLT",
+                        "p-values"
+                    ],
+                    "resources": [
+                        {
+                            "id": "r21",
+                            "title": "Khan Academy — Statistics & Probability",
+                            "url": "https://www.khanacademy.org/math/statistics-probability",
+                            "type": "course",
+                            "official": true,
+                            "level": "beginner",
+                            "desc": "Free, structured, and rigorous — the most efficient way to actually understand the stats behind the models.",
+                            "tags": [
+                                "statistics",
+                                "probability",
+                                "free"
+                            ],
+                            "estimated_minutes": 1200,
+                            "definition": "Khan Academy's Statistics and Probability course is a free, comprehensive, video-based curriculum covering everything from descriptive statistics to inferential statistics.",
+                            "examples": "Topics include: mean/median/mode, standard deviation, normal distribution, central limit theorem, hypothesis testing, confidence intervals.",
+                            "notes": "Watch the videos on 1.5x speed for efficiency. Practice every exercise — statistics is learned by doing."
+                        },
+                        {
+                            "id": "r23",
+                            "title": "MIT OpenCourseWare — Probability & Statistics",
+                            "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+                            "type": "course",
+                            "official": true,
+                            "level": "intermediate",
+                            "desc": "A full, free MIT course covering the probability foundations that machine learning quietly assumes you know.",
+                            "tags": [
+                                "probability",
+                                "mit"
+                            ],
+                            "estimated_minutes": 1800,
+                            "definition": "MIT's Introduction to Probability and Statistics (18.05) is a rigorous, university-level course covering probability theory, random variables, distributions, estimation, and hypothesis testing.",
+                            "examples": "Includes: Bayes' theorem, maximum likelihood estimation, confidence intervals, and p-values.",
+                            "notes": "This is a challenging but rewarding course. Don't rush — work through the problem sets."
+                        }
+                    ]
+                },
+                {
+                    "id": "m-m2",
+                    "title": "Linear Algebra",
+                    "description": "Matrices and vectors stop being abstract once you've worked through this.",
+                    "skills": [
+                        "linear-algebra"
+                    ],
+                    "prerequisites": [],
+                    "objectives": [
+                        "Perform matrix operations (addition, multiplication, inverse)",
+                        "Compute eigenvalues and eigenvectors",
+                        "Understand vector spaces and linear transformations",
+                        "Apply SVD and PCA"
+                    ],
+                    "key_concepts": [
+                        "Matrices",
+                        "Eigenvalues",
+                        "SVD",
+                        "Vector Spaces"
+                    ],
+                    "resources": [
+                        {
+                            "id": "r22",
+                            "title": "MIT OpenCourseWare — Linear Algebra",
+                            "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/",
+                            "type": "course",
+                            "official": true,
+                            "level": "intermediate",
+                            "desc": "Gilbert Strang's legendary course, free and complete — matrices and vectors stop being abstract after this.",
+                            "tags": [
+                                "linear-algebra",
+                                "mit"
+                            ],
+                            "estimated_minutes": 1800,
+                            "definition": "Gilbert Strang's Linear Algebra course covers vector spaces, matrices, determinants, eigenvalues, singular value decomposition, and their applications.",
+                            "examples": "Includes: linear systems, Gaussian elimination, LU decomposition, orthogonal vectors, Gram-Schmidt, eigenvalues/eigenvectors, SVD.",
+                            "notes": "Watch the lectures on YouTube and work through the problem sets. Linear algebra is the language of machine learning."
+                        }
+                    ]
+                },
+                {
+                    "id": "m-m3",
+                    "title": "Applied Statistics",
+                    "description": "For when you need statistical rigor and p-values, not just a prediction.",
+                    "skills": [
+                        "applied-stats"
+                    ],
+                    "prerequisites": [
+                        "probability",
+                        "statistics"
+                    ],
+                    "objectives": [
+                        "Fit linear and logistic regression models",
+                        "Interpret regression output (coefficients, p-values)",
+                        "Check model assumptions",
+                        "Perform ANOVA and time series analysis"
+                    ],
+                    "key_concepts": [
+                        "OLS",
+                        "Logistic Regression",
+                        "ANOVA",
+                        "Time Series"
+                    ],
+                    "resources": [
+                        {
+                            "id": "r24",
+                            "title": "StatsModels Documentation",
+                            "url": "https://www.statsmodels.org/stable/index.html",
+                            "type": "official-docs",
+                            "official": true,
+                            "level": "intermediate",
+                            "desc": "For when you need statistical rigor and p-values, not just a prediction — regression, hypothesis testing, time series.",
+                            "tags": [
+                                "statsmodels",
+                                "regression"
+                            ],
+                            "estimated_minutes": 90,
+                            "definition": "StatsModels is a Python library for estimating and testing statistical models, with comprehensive statistical output.",
+                            "examples": "```python\nimport statsmodels.api as sm\nX = sm.add_constant(df[['feature1', 'feature2']])\nmodel = sm.OLS(df['target'], X).fit()\nprint(model.summary())\n```",
+                            "notes": "Always check model diagnostics (residuals, heteroscedasticity, multicollinearity) before interpreting results."
+                        }
+                    ]
+                }
+            ],
+            "capstone": {
+                "title": "Run a Hypothesis Test",
+                "description": "Formulate a hypothesis about a real dataset, run the appropriate statistical test, and report the p-value honestly.",
+                "deliverable": "A short write-up stating the hypothesis, test used, and conclusion.",
+                "skills": [
+                    "statistics",
+                    "applied-stats",
+                    "communication"
+                ]
+            }
+        },
+        {
+            "id": "sql",
+            "order": 7,
+            "title": "SQL & Databases",
+            "goal": "Get data out of the systems companies actually store it in.",
+            "prerequisites": [],
+            "objectives": [
+                "Write SELECT queries with filtering, sorting, and aggregation",
+                "Perform JOINs between tables",
+                "Use subqueries and window functions",
+                "Understand indexes and query performance"
+            ],
+            "key_concepts": [
+                "SELECT",
+                "JOIN",
+                "GROUP BY",
+                "Window Functions",
+                "Indexes"
+            ],
+            "modules": [
+                {
+                    "id": "s-m1",
+                    "title": "SQL Fundamentals",
+                    "description": "One widely used production database and one zero-setup file database — enough to practice on immediately.",
+                    "skills": [
+                        "sql"
+                    ],
+                    "prerequisites": [],
+                    "objectives": [
+                        "Install and run PostgreSQL locally",
+                        "Connect to SQLite databases",
+                        "Write basic SQL queries"
+                    ],
+                    "key_concepts": [
+                        "PostgreSQL",
+                        "SQLite",
+                        "CRUD",
+                        "Schema"
+                    ],
+                    "resources": [
+                        {
+                            "id": "r25",
+                            "title": "PostgreSQL Official Documentation",
+                            "url": "https://www.postgresql.org/docs/",
+                            "type": "official-docs",
+                            "official": true,
+                            "level": "beginner",
+                            "desc": "One of the most widely used production databases — learning it well transfers to almost any SQL system.",
+                            "tags": [
+                                "postgresql",
+                                "sql"
+                            ],
+                            "estimated_minutes": 90,
+                            "definition": "PostgreSQL is a powerful, open-source object-relational database system known for its robustness, extensibility, and SQL standard compliance.",
+                            "examples": "```sql\nCREATE TABLE employees (id SERIAL PRIMARY KEY, name VARCHAR(100), salary NUMERIC);\nSELECT department, AVG(salary) FROM employees GROUP BY department;\n```",
+                            "notes": "Learn about indexes, transactions, and window functions. The official documentation is excellent."
+                        },
+                        {
+                            "id": "r26",
+                            "title": "SQLite Official Documentation",
+                            "url": "https://www.sqlite.org/docs.html",
+                            "type": "official-docs",
+                            "official": true,
+                            "level": "beginner",
+                            "desc": "A zero-setup, file-based database — the fastest way to practice SQL without installing a server.",
+                            "tags": [
+                                "sqlite",
+                                "sql"
+                            ],
+                            "estimated_minutes": 45,
+                            "definition": "SQLite is a lightweight, file-based SQL database that requires no server setup, great for learning SQL and prototyping.",
+                            "examples": "```sql\nCREATE TABLE users (id INTEGER PRIMARY KEY, name TEXT, age INTEGER);\nINSERT INTO users (name, age) VALUES ('Bob', 30);\n```",
+                            "notes": "Use the `sqlite3` command-line tool or Python's `sqlite3` module."
+                        }
+                    ]
+                },
+                {
+                    "id": "s-m2",
+                    "title": "pandas ↔ SQL",
+                    "description": "Map what you already know in pandas onto SQL, or vice versa.",
+                    "skills": [
+                        "sql",
+                        "pandas-dataframes"
+                    ],
+                    "prerequisites": [
+                        "sql"
+                    ],
+                    "objectives": [
+                        "Translate SQL queries to pandas operations",
+                        "Use `pd.read_sql` to query databases",
+                        "Write SQL-like code in pandas"
+                    ],
+                    "key_concepts": [
+                        "pandas to SQL",
+                        "SQL to pandas"
+                    ],
+                    "resources": [
+                        {
+                            "id": "r27",
+                            "title": "pandas: SQL Comparison Guide",
+                            "url": "https://pandas.pydata.org/docs/getting_started/comparison/comparison_with_sql.html",
+                            "type": "official-docs",
+                            "official": true,
+                            "level": "intermediate",
+                            "desc": "Official mapping between SQL operations and their pandas equivalents — useful once you know one and not the other.",
+                            "tags": [
+                                "pandas",
+                                "sql"
+                            ],
+                            "estimated_minutes": 30,
+                            "definition": "The official pandas guide that maps SQL operations (SELECT, WHERE, JOIN, GROUP BY, ORDER BY) to their pandas equivalents.",
+                            "examples": "```python\n# SQL: SELECT * FROM table WHERE column > 10\ndf[df['column'] > 10]\n\n# SQL: SELECT col1, AVG(col2) FROM table GROUP BY col1\ndf.groupby('col1')['col2'].mean()\n```",
+                            "notes": "Keep it bookmarked for quick translations between the two worlds."
+                        }
+                    ]
+                }
+            ],
+            "capstone": {
+                "title": "Write Ten SQL Queries",
+                "description": "Against a sample database (e.g. Chinook or Sakila), write ten queries of increasing complexity, ending in a join and a group-by.",
+                "deliverable": "A .sql file with all ten queries and their purpose commented.",
+                "skills": [
+                    "sql"
+                ]
+            }
+        },
+        {
+            "id": "ml",
+            "order": 8,
+            "title": "Machine Learning",
+            "goal": "Train, evaluate, and tune models with scikit-learn correctly.",
+            "prerequisites": [
+                "pandas-dataframes",
+                "linear-algebra",
+                "statistics"
+            ],
+            "objectives": [
+                "Apply supervised learning (regression, classification)",
+                "Apply unsupervised learning (clustering, PCA)",
+                "Perform cross-validation and hyperparameter tuning",
+                "Evaluate models using appropriate metrics"
+            ],
+            "key_concepts": [
+                "Supervised Learning",
+                "Unsupervised Learning",
+                "Cross-Validation",
+                "Grid Search",
+                "Metrics"
+            ],
+            "modules": [
+                {
+                    "id": "ml-m1",
+                    "title": "scikit-learn Basics",
+                    "description": "The standard library for classical machine learning in Python — consistent API across every model.",
+                    "skills": [
+                        "ml-fundamentals"
+                    ],
+                    "prerequisites": [],
+                    "objectives": [
+                        "Load data and split into train/test",
+                        "Train a linear regression, logistic regression, decision tree, and random forest",
+                        "Understand the scikit-learn API (fit, predict, transform)"
+                    ],
+                    "key_concepts": [
+                        "Estimator",
+                        "Transformer",
+                        "Pipeline",
+                        "Model Persistence"
+                    ],
+                    "resources": [
+                        {
+                            "id": "r28",
+                            "title": "scikit-learn Documentation",
+                            "url": "https://scikit-learn.org/stable/",
+                            "type": "official-docs",
+                            "official": true,
+                            "level": "intermediate",
+                            "desc": "The standard library for classical machine learning in Python — consistent API across every model.",
+                            "tags": [
+                                "scikit-learn",
+                                "ml"
+                            ],
+                            "estimated_minutes": 90,
+                            "definition": "scikit-learn is the go-to library for classical machine learning in Python, with a consistent API for supervised and unsupervised learning.",
+                            "examples": "```python\nfrom sklearn.ensemble import RandomForestClassifier\nfrom sklearn.model_selection import train_test_split\n\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2)\nmodel = RandomForestClassifier().fit(X_train, y_train)\n```",
+                            "notes": "Learn `.fit()`, `.predict()`, `.transform()`, `.fit_transform()`. Use pipelines to streamline your workflow."
+                        },
+                        {
+                            "id": "r29",
+                            "title": "scikit-learn User Guide",
+                            "url": "https://scikit-learn.org/stable/user_guide.html",
+                            "type": "official-docs",
+                            "official": true,
+                            "level": "intermediate",
+                            "desc": "Longer-form explanations behind each algorithm, not just the API — read this, not just the reference.",
+                            "tags": [
+                                "scikit-learn",
+                                "algorithms"
+                            ],
+                            "estimated_minutes": 240,
+                            "definition": "The scikit-learn User Guide provides in-depth explanations of every algorithm and tool in the library.",
+                            "examples": "Sections on feature selection, feature extraction, cross-validation, ensemble methods, and model persistence.",
+                            "notes": "Don't just use the API reference — read the user guide for the 'why' and 'when' behind each algorithm."
+                        },
+                        {
+                            "id": "r30",
+                            "title": "Google's Machine Learning Crash Course",
+                            "url": "https://developers.google.com/machine-learning/crash-course",
+                            "type": "course",
+                            "official": true,
+                            "level": "intermediate",
+                            "desc": "Free, official, and built by Google — a fast, practical path through core ML concepts with exercises.",
+                            "tags": [
+                                "google",
+                                "ml",
+                                "free"
+                            ],
+                            "estimated_minutes": 900,
+                            "definition": "Google's Machine Learning Crash Course is a free, fast-paced introduction to machine learning fundamentals, loss functions, gradient descent, and neural networks.",
+                            "examples": "Includes: ML fundamentals, loss functions, gradient descent, neural networks, and deployment with TensorFlow exercises.",
+                            "notes": "This is a practical, code-heavy course. Complete it alongside scikit-learn for a balanced foundation."
+                        }
+                    ]
+                },
+                {
+                    "id": "ml-m2",
+                    "title": "Model Selection & Evaluation",
+                    "description": "Picking the right model type and honestly measuring whether it's actually good.",
+                    "skills": [
+                        "model-evaluation"
+                    ],
+                    "prerequisites": [
+                        "ml-fundamentals"
+                    ],
+                    "objectives": [
+                        "Perform cross-validation",
+                        "Use GridSearchCV for hyperparameter tuning",
+                        "Select metrics (accuracy, precision, recall, F1, ROC-AUC)",
+                        "Interpret learning curves and validation curves"
+                    ],
+                    "key_concepts": [
+                        "Cross-Validation",
+                        "Hyperparameter Tuning",
+                        "Metrics",
+                        "Learning Curves"
+                    ],
+                    "resources": [
+                        {
+                            "id": "r31",
+                            "title": "scikit-learn: Choosing the Right Estimator",
+                            "url": "https://scikit-learn.org/stable/machine_learning_map.html",
+                            "type": "official-docs",
+                            "official": true,
+                            "level": "intermediate",
+                            "desc": "The official flowchart for picking a model type based on your data and problem — genuinely useful, not a gimmick.",
+                            "tags": [
+                                "scikit-learn",
+                                "model-selection"
+                            ],
+                            "estimated_minutes": 20,
+                            "definition": "The scikit-learn estimator map is a decision flowchart that helps you choose the right model for your problem.",
+                            "examples": "The map guides you from 'start' to a specific model (e.g., LinearSVC, RandomForest, KMeans) based on your data characteristics.",
+                            "notes": "Use the estimator map as a starting point, not a strict rule."
+                        }
+                    ]
+                }
+            ],
+            "capstone": {
+                "title": "Compare Three Classifiers",
+                "description": "Train three different scikit-learn classifiers on the same dataset and compare their accuracy, precision, and recall honestly.",
+                "deliverable": "A notebook with a comparison table and a short recommendation.",
+                "skills": [
+                    "ml-fundamentals",
+                    "model-evaluation",
+                    "communication"
+                ]
+            }
+        },
+        {
+            "id": "deep-learning",
+            "order": 9,
+            "title": "Deep Learning",
+            "goal": "Move into neural networks with TensorFlow and PyTorch.",
+            "prerequisites": [
+                "ml-fundamentals",
+                "linear-algebra"
+            ],
+            "objectives": [
+                "Build neural networks with Keras (TensorFlow)",
+                "Build neural networks with PyTorch",
+                "Train and evaluate deep learning models",
+                "Understand backpropagation and optimization"
+            ],
+            "key_concepts": [
+                "Neural Networks",
+                "Backpropagation",
+                "Keras",
+                "PyTorch",
+                "Optimizers"
+            ],
+            "modules": [
+                {
+                    "id": "dl-m1",
+                    "title": "Neural Network Foundations",
+                    "description": "The friendliest on-ramp into deep learning, high-level and readable.",
+                    "skills": [
+                        "neural-networks"
+                    ],
+                    "prerequisites": [],
+                    "objectives": [
+                        "Understand the structure of a neural network (layers, activation functions)",
+                        "Build a simple feed-forward network with Keras",
+                        "Train a model and interpret loss curves"
+                    ],
+                    "key_concepts": [
+                        "Dense Layers",
+                        "Activations",
+                        "Loss Functions",
+                        "Optimizers"
+                    ],
+                    "resources": [
+                        {
+                            "id": "r33",
+                            "title": "Keras Documentation",
+                            "url": "https://keras.io",
+                            "type": "official-docs",
+                            "official": true,
+                            "level": "advanced",
+                            "desc": "The high-level API for building neural networks — the friendliest on-ramp into deep learning.",
+                            "tags": [
+                                "keras",
+                                "neural-networks"
+                            ],
+                            "estimated_minutes": 90,
+                            "definition": "Keras is a high-level deep learning API that runs on top of TensorFlow, known for its user-friendly, modular design.",
+                            "examples": "```python\nmodel = tf.keras.Sequential([\n    layers.Dense(128, activation='relu'),\n    layers.Dropout(0.2),\n    layers.Dense(10, activation='softmax')\n])\nmodel.compile(optimizer='adam', loss='sparse_categorical_crossentropy')\n```",
+                            "notes": "Start with the Sequential API, then move to the Functional API for more complex architectures."
+                        }
+                    ]
+                },
+                {
+                    "id": "dl-m2",
+                    "title": "TensorFlow",
+                    "description": "Google's deep learning framework, from first neural net to production deployment.",
+                    "skills": [
+                        "tensorflow"
+                    ],
+                    "prerequisites": [
+                        "neural-networks"
+                    ],
+                    "objectives": [
+                        "Build and train TensorFlow models using the Sequential and Functional APIs",
+                        "Use TensorFlow Datasets for loading data",
+                        "Implement custom training loops",
+                        "Use TensorBoard for visualisation"
+                    ],
+                    "key_concepts": [
+                        "Eager Execution",
+                        "tf.data",
+                        "TF Datasets",
+                        "TensorBoard"
+                    ],
+                    "resources": [
+                        {
+                            "id": "r32",
+                            "title": "TensorFlow Documentation",
+                            "url": "https://www.tensorflow.org/learn",
+                            "type": "official-docs",
+                            "official": true,
+                            "level": "advanced",
+                            "desc": "Google's deep learning framework, with official tutorials from first neural net to production deployment.",
+                            "tags": [
+                                "tensorflow",
+                                "deep-learning"
+                            ],
+                            "estimated_minutes": 180,
+                            "definition": "TensorFlow is a comprehensive deep learning framework developed by Google for building, training, and serving neural networks.",
+                            "examples": "Official tutorials cover classification, regression, convolutional networks, recurrent networks, and deployment with TensorFlow Serving.",
+                            "notes": "TensorFlow 2.x is eager-execution-first. TensorBoard is indispensable for visualizing training."
+                        }
+                    ]
+                },
+                {
+                    "id": "dl-m3",
+                    "title": "PyTorch",
+                    "description": "The framework most research and many production teams default to.",
+                    "skills": [
+                        "pytorch"
+                    ],
+                    "prerequisites": [
+                        "neural-networks"
+                    ],
+                    "objectives": [
+                        "Define custom neural network classes",
+                        "Train models with automatic differentiation",
+                        "Use DataLoader for batching",
+                        "Save and load models"
+                    ],
+                    "key_concepts": [
+                        "Tensor",
+                        "Autograd",
+                        "nn.Module",
+                        "DataLoader"
+                    ],
+                    "resources": [
+                        {
+                            "id": "r34",
+                            "title": "PyTorch Documentation",
+                            "url": "https://pytorch.org/docs/stable/index.html",
+                            "type": "official-docs",
+                            "official": true,
+                            "level": "advanced",
+                            "desc": "The framework most research and many production teams default to — worth learning alongside TensorFlow.",
+                            "tags": [
+                                "pytorch",
+                                "deep-learning"
+                            ],
+                            "estimated_minutes": 90,
+                            "definition": "PyTorch is an open-source deep learning framework known for its dynamic computation graph and Pythonic interface.",
+                            "examples": "```python\nclass SimpleNN(nn.Module):\n    def __init__(self):\n        super().__init__()\n        self.fc1 = nn.Linear(784, 64)\n        self.fc2 = nn.Linear(64, 10)\n    def forward(self, x):\n        return torch.softmax(self.fc2(torch.relu(self.fc1(x))), dim=1)\n```",
+                            "notes": "PyTorch's dynamic graph makes debugging and experimentation easier. Start with the '60-minute blitz'."
+                        },
+                        {
+                            "id": "r35",
+                            "title": "PyTorch Official Tutorials",
+                            "url": "https://pytorch.org/tutorials/",
+                            "type": "official-docs",
+                            "official": true,
+                            "level": "advanced",
+                            "desc": "Step-by-step, runnable tutorials straight from the PyTorch team, from tensors to full training loops.",
+                            "tags": [
+                                "pytorch",
+                                "tutorials"
+                            ],
+                            "estimated_minutes": 240,
+                            "definition": "The official PyTorch tutorials are runnable Jupyter notebooks covering everything from tensor basics to deploying to production.",
+                            "examples": "Tutorials include: tensors, autograd, neural nets, CNNs, RNNs, transfer learning, and deployment.",
+                            "notes": "Work through the tutorials in order, starting with the 'beginner' series."
+                        }
+                    ]
+                }
+            ],
+            "capstone": {
+                "title": "Build an Image Classifier",
+                "description": "Train a convolutional neural network on a small image dataset (e.g. Fashion-MNIST) using either TensorFlow/Keras or PyTorch.",
+                "deliverable": "A notebook with training curves and final test accuracy.",
+                "skills": [
+                    "neural-networks",
+                    "tensorflow",
+                    "pytorch"
+                ]
+            }
+        },
+        {
+            "id": "advanced-dl",
+            "order": 10,
+            "title": "Advanced Deep Learning",
+            "goal": "Explore transformers, GANs, NLP, and self-supervised learning.",
+            "prerequisites": [
+                "deep-learning"
+            ],
+            "objectives": [
+                "Understand the transformer architecture and attention",
+                "Fine-tune pre-trained language models (BERT, GPT)",
+                "Build and train generative adversarial networks",
+                "Apply NLP techniques to real text data"
+            ],
+            "key_concepts": [
+                "Transformers",
+                "Attention",
+                "BERT",
+                "GANs",
+                "NLP"
+            ],
+            "modules": [
+                {
+                    "id": "adl-m1",
+                    "title": "Transformers & Attention",
+                    "description": "The architecture behind modern NLP and vision models.",
+                    "skills": [
+                        "advanced-dl"
+                    ],
+                    "prerequisites": [
+                        "neural-networks"
+                    ],
+                    "objectives": [
+                        "Implement a simple attention mechanism",
+                        "Build a transformer encoder block",
+                        "Fine-tune a pre-trained transformer (BERT) on downstream tasks"
+                    ],
+                    "key_concepts": [
+                        "Attention",
+                        "Self-Attention",
+                        "Multi-Head Attention",
+                        "Positional Encoding"
+                    ],
+                    "resources": [
+                        {
+                            "id": "r56",
+                            "title": "Hugging Face Transformers Documentation",
+                            "url": "https://huggingface.co/docs/transformers/index",
+                            "type": "official-docs",
+                            "official": true,
+                            "level": "advanced",
+                            "desc": "The de facto library for state-of-the-art NLP models — pre-trained transformers ready to use.",
+                            "tags": [
+                                "transformers",
+                                "nlp",
+                                "huggingface"
+                            ],
+                            "estimated_minutes": 120,
+                            "definition": "Hugging Face Transformers provides thousands of pre-trained models and a unified API for using them.",
+                            "examples": "```python\nfrom transformers import pipeline\nclassifier = pipeline('sentiment-analysis')\nresult = classifier('I love data science!')\n```",
+                            "notes": "Start with the pipeline API for quick inference, then move to the Trainer API for fine-tuning."
+                        },
+                        {
+                            "id": "r57",
+                            "title": "The Illustrated Transformer (Blog)",
+                            "url": "https://jalammar.github.io/illustrated-transformer/",
+                            "type": "blog",
+                            "official": false,
+                            "level": "intermediate",
+                            "desc": "A visual, intuitive explanation of how transformers work — essential reading.",
+                            "tags": [
+                                "transformer",
+                                "blog",
+                                "visual"
+                            ],
+                            "estimated_minutes": 45,
+                            "definition": "A widely-acclaimed blog post explaining the transformer architecture with clear diagrams and step-by-step visualisations.",
+                            "examples": "Includes animated explanations of self-attention, multi-head attention, and the encoder-decoder structure.",
+                            "notes": "Read this before diving into the code — it will save you hours of confusion."
+                        }
+                    ]
+                },
+                {
+                    "id": "adl-m2",
+                    "title": "Generative Models",
+                    "description": "GANs, VAEs, and diffusion models.",
+                    "skills": [
+                        "advanced-dl"
+                    ],
+                    "prerequisites": [
+                        "neural-networks"
+                    ],
+                    "objectives": [
+                        "Build a GAN for image generation",
+                        "Understand the training dynamics (mode collapse)",
+                        "Explore VAE and diffusion approaches"
+                    ],
+                    "key_concepts": [
+                        "GANs",
+                        "VAEs",
+                        "Diffusion",
+                        "Mode Collapse"
+                    ],
+                    "resources": [
+                        {
+                            "id": "r58",
+                            "title": "GANs in PyTorch (Official Tutorial)",
+                            "url": "https://pytorch.org/tutorials/beginner/dcgan_faces_tutorial.html",
+                            "type": "official-docs",
+                            "official": true,
+                            "level": "advanced",
+                            "desc": "A step-by-step PyTorch tutorial on building a DCGAN to generate faces.",
+                            "tags": [
+                                "pytorch",
+                                "gan"
+                            ],
+                            "estimated_minutes": 90,
+                            "definition": "This official tutorial walks through implementing a Deep Convolutional GAN (DCGAN) with PyTorch.",
+                            "examples": "The code includes a complete training loop on the CelebA dataset.",
+                            "notes": "GANs are notoriously hard to train. Start with DCGAN, then experiment with improved techniques like WGAN-GP."
+                        }
+                    ]
+                },
+                {
+                    "id": "adl-m3",
+                    "title": "Natural Language Processing",
+                    "description": "From tokenization to fine-tuned classifiers on real text.",
+                    "skills": [
+                        "nlp-basics"
+                    ],
+                    "prerequisites": [
+                        "neural-networks"
+                    ],
+                    "objectives": [
+                        "Tokenize and embed text",
+                        "Fine-tune a transformer for text classification or NER",
+                        "Evaluate NLP models with task-appropriate metrics (F1, BLEU, ROUGE)"
+                    ],
+                    "key_concepts": [
+                        "Tokenization",
+                        "Embeddings",
+                        "Fine-tuning",
+                        "NER"
+                    ],
+                    "resources": [
+                        {
+                            "id": "r68",
+                            "title": "Hugging Face NLP Course",
+                            "url": "https://huggingface.co/learn/nlp-course",
+                            "type": "course",
+                            "official": true,
+                            "level": "intermediate",
+                            "desc": "A free, official course that walks from tokenization through fine-tuning transformers for real NLP tasks.",
+                            "tags": [
+                                "nlp",
+                                "huggingface",
+                                "free"
+                            ],
+                            "estimated_minutes": 900,
+                            "definition": "The Hugging Face NLP Course is a free, hands-on curriculum covering transformer models, the Datasets and Tokenizers libraries, and fine-tuning for classification, question answering, and more.",
+                            "examples": "Chapters include building a full training loop with the Trainer API and pushing a fine-tuned model to the Hugging Face Hub.",
+                            "notes": "The course runs entirely in free Colab notebooks — no local GPU required to get started."
+                        }
+                    ]
+                }
+            ],
+            "capstone": {
+                "title": "Fine-Tune a Transformer",
+                "description": "Choose a pre-trained transformer from Hugging Face and fine-tune it on a text classification or sentiment analysis dataset.",
+                "deliverable": "A notebook with fine-tuning code, evaluation metrics, and a sample inference.",
+                "skills": [
+                    "advanced-dl",
+                    "nlp-basics"
+                ]
+            }
+        },
+        {
+            "id": "genai",
+            "order": 11,
+            "title": "Generative AI & LLMs",
+            "goal": "Build real applications on top of large language models, not just call an API once.",
+            "prerequisites": [
+                "python-syntax"
+            ],
+            "objectives": [
+                "Write reliable, structured prompts for LLM APIs",
+                "Build a retrieval-augmented generation (RAG) pipeline",
+                "Use tool/function calling to let a model take actions",
+                "Evaluate and compare LLM outputs systematically"
+            ],
+            "key_concepts": [
+                "Prompting",
+                "RAG",
+                "Embeddings",
+                "Function Calling",
+                "Agents",
+                "Evaluation"
+            ],
+            "modules": [
+                {
+                    "id": "genai-m1",
+                    "title": "Prompt Engineering & LLM APIs",
+                    "description": "Get reliable, structured output from a model instead of hoping for the best.",
+                    "skills": [
+                        "prompt-engineering"
+                    ],
+                    "prerequisites": [],
+                    "objectives": [
+                        "Call an LLM API (Claude, GPT) programmatically",
+                        "Write system prompts and few-shot examples",
+                        "Constrain output to a structured format (JSON)",
+                        "Understand context windows and token limits"
+                    ],
+                    "key_concepts": [
+                        "System Prompt",
+                        "Few-Shot",
+                        "Structured Output",
+                        "Context Window"
+                    ],
+                    "resources": [
+                        {
+                            "id": "r69",
+                            "title": "Anthropic Prompt Engineering Guide",
+                            "url": "https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/overview",
+                            "type": "official-docs",
+                            "official": true,
+                            "level": "beginner",
+                            "desc": "Anthropic's own guide to writing effective prompts, with concrete before/after examples for each technique.",
+                            "tags": [
+                                "prompting",
+                                "anthropic",
+                                "claude"
+                            ],
+                            "estimated_minutes": 60,
+                            "definition": "Anthropic's prompt engineering documentation covers techniques like being clear and direct, using examples, giving the model room to think step by step, and structuring output with XML tags.",
+                            "examples": "Guides walk through iterating a vague prompt into a specific one with role, context, and format instructions.",
+                            "notes": "The single highest-leverage habit is giving the model an explicit output format and a couple of examples of exactly what you want."
+                        }
+                    ]
+                },
+                {
+                    "id": "genai-m2",
+                    "title": "RAG, Tool Use & Evaluation",
+                    "description": "Ground a model in your own data and let it call functions — the two techniques behind almost every real LLM product.",
+                    "skills": [
+                        "genai-llms"
+                    ],
+                    "prerequisites": [
+                        "prompt-engineering"
+                    ],
+                    "objectives": [
+                        "Chunk and embed documents for retrieval",
+                        "Build a basic RAG pipeline with a vector store",
+                        "Give a model tools/functions it can call",
+                        "Set up a simple evaluation harness for LLM outputs"
+                    ],
+                    "key_concepts": [
+                        "Embeddings",
+                        "Vector Store",
+                        "Chunking",
+                        "Tool Use",
+                        "Agents",
+                        "Evaluation"
+                    ],
+                    "resources": [
+                        {
+                            "id": "r70",
+                            "title": "Anthropic API Documentation",
+                            "url": "https://docs.claude.com",
+                            "type": "official-docs",
+                            "official": true,
+                            "level": "intermediate",
+                            "desc": "The official reference for building with the Claude API, including tool use, streaming, and vision.",
+                            "tags": [
+                                "anthropic",
+                                "api",
+                                "claude"
+                            ],
+                            "estimated_minutes": 120,
+                            "definition": "The Anthropic API documentation covers authentication, the Messages API, tool use (function calling), streaming responses, and multimodal (image/PDF) inputs.",
+                            "examples": "```python\nimport anthropic\nclient = anthropic.Anthropic()\nresponse = client.messages.create(\n    model=\"claude-sonnet-4-6\",\n    max_tokens=1024,\n    tools=[{\"name\": \"get_weather\", \"description\": \"...\", \"input_schema\": {...}}],\n    messages=[{\"role\": \"user\", \"content\": \"What's the weather in Lucknow?\"}]\n)\n```",
+                            "notes": "Tool use is the mechanism behind agentic workflows — the model decides when to call a function and your code executes it and returns the result."
+                        },
+                        {
+                            "id": "r71",
+                            "title": "LangChain Documentation",
+                            "url": "https://python.langchain.com/docs/introduction/",
+                            "type": "official-docs",
+                            "official": true,
+                            "level": "intermediate",
+                            "desc": "A popular framework for wiring together LLMs, retrieval, and tools into full applications.",
+                            "tags": [
+                                "langchain",
+                                "rag",
+                                "agents"
+                            ],
+                            "estimated_minutes": 150,
+                            "definition": "LangChain is an open-source framework that provides building blocks — document loaders, text splitters, vector store integrations, and agent frameworks — for constructing LLM-powered applications like RAG systems and agents.",
+                            "examples": "The docs walk through loading documents, splitting them into chunks, embedding them into a vector store, and querying with retrieval-augmented generation.",
+                            "notes": "You don't need a framework to build simple RAG — but LangChain (or LlamaIndex) saves time once you need chunking strategies, retries, and multiple retrievers."
+                        }
+                    ]
+                }
+            ],
+            "capstone": {
+                "title": "Build a RAG Chatbot",
+                "description": "Build a small application that answers questions over a set of your own documents using retrieval-augmented generation, with at least one tool call.",
+                "deliverable": "A working script or app plus a short write-up of your chunking and retrieval choices.",
+                "skills": [
+                    "prompt-engineering",
+                    "genai-llms"
+                ]
+            }
+        },
+        {
+            "id": "mlops",
+            "order": 12,
+            "title": "MLOps Fundamentals",
+            "goal": "Manage the end-to-end lifecycle of ML models — CI/CD, monitoring, retraining.",
+            "prerequisites": [
+                "ml-fundamentals",
+                "version-control"
+            ],
+            "objectives": [
+                "Build ML pipelines with tools like TFX or Kubeflow",
+                "Track experiments with MLflow",
+                "Monitor model drift and performance",
+                "Implement CI/CD for ML workflows"
+            ],
+            "key_concepts": [
+                "CI/CD",
+                "Monitoring",
+                "Drift Detection",
+                "Pipeline Automation"
+            ],
+            "modules": [
+                {
+                    "id": "mlops-m1",
+                    "title": "ML Pipelines & Automation",
+                    "description": "Automate data ingestion, preprocessing, training, and deployment.",
+                    "skills": [
+                        "mlops"
+                    ],
+                    "prerequisites": [],
+                    "objectives": [
+                        "Build a pipeline with scikit-learn pipelines and custom transformers",
+                        "Use Airflow or Prefect for orchestration",
+                        "Track experiments with MLflow"
+                    ],
+                    "key_concepts": [
+                        "Pipelines",
+                        "Airflow",
+                        "MLflow",
+                        "Automation"
+                    ],
+                    "resources": [
+                        {
+                            "id": "r48",
+                            "title": "MLflow Documentation",
+                            "url": "https://mlflow.org/docs/latest/index.html",
+                            "type": "official-docs",
+                            "official": true,
+                            "level": "intermediate",
+                            "desc": "The leading open-source platform for the ML lifecycle — experiment tracking, model registry, and deployment.",
+                            "tags": [
+                                "mlflow",
+                                "mlops"
+                            ],
+                            "estimated_minutes": 90,
+                            "definition": "MLflow is an open-source platform for managing the complete ML lifecycle: experiment tracking, code versioning, model registry, and deployment.",
+                            "examples": "```python\nimport mlflow\nwith mlflow.start_run():\n    mlflow.log_param('learning_rate', 0.01)\n    mlflow.log_metric('accuracy', 0.95)\n    mlflow.sklearn.log_model(model, 'model')\n```",
+                            "notes": "Use the tracking component to log experiments, and the registry to manage model versions."
+                        },
+                        {
+                            "id": "r49",
+                            "title": "Apache Airflow Documentation",
+                            "url": "https://airflow.apache.org/docs/",
+                            "type": "official-docs",
+                            "official": true,
+                            "level": "advanced",
+                            "desc": "The industry-standard workflow orchestration tool — schedule and monitor data pipelines.",
+                            "tags": [
+                                "airflow",
+                                "orchestration"
+                            ],
+                            "estimated_minutes": 120,
+                            "definition": "Apache Airflow is a platform to programmatically author, schedule, and monitor workflows.",
+                            "examples": "Define a DAG with tasks for data extraction, preprocessing, training, and deployment.",
+                            "notes": "Airflow is powerful but has a steep learning curve. Start with the tutorial and the official Docker image."
+                        }
+                    ]
+                },
+                {
+                    "id": "mlops-m2",
+                    "title": "Model Monitoring & Drift",
+                    "description": "Detect when your model's performance degrades over time.",
+                    "skills": [
+                        "mlops"
+                    ],
+                    "prerequisites": [],
+                    "objectives": [
+                        "Monitor data drift and concept drift",
+                        "Set up alerts for performance degradation",
+                        "Implement automated retraining triggers"
+                    ],
+                    "key_concepts": [
+                        "Data Drift",
+                        "Concept Drift",
+                        "Monitoring",
+                        "Retraining"
+                    ],
+                    "resources": [
+                        {
+                            "id": "r50",
+                            "title": "Why Machine Learning Models Degrade (Article)",
+                            "url": "https://www.oreilly.com/radar/why-machine-learning-models-degrade/",
+                            "type": "blog",
+                            "official": false,
+                            "level": "intermediate",
+                            "desc": "A practical overview of the reasons models fail in production and how to detect them.",
+                            "tags": [
+                                "monitoring",
+                                "drift"
+                            ],
+                            "estimated_minutes": 30,
+                            "definition": "This article explains common causes of model degradation — data drift, concept drift, and operational issues — and monitoring strategies.",
+                            "examples": "Includes real-world case studies and practical monitoring metrics.",
+                            "notes": "Understanding model decay is as important as building the model itself."
+                        }
+                    ]
+                }
+            ],
+            "capstone": {
+                "title": "Build an ML Pipeline with MLflow",
+                "description": "Create an end-to-end pipeline that loads data, trains a model, logs parameters and metrics, and saves the model in MLflow.",
+                "deliverable": "A repository with a pipeline script and MLflow tracking UI screenshots.",
+                "skills": [
+                    "mlops"
+                ]
+            }
+        },
+        {
+            "id": "deployment",
+            "order": 13,
+            "title": "Model Deployment",
+            "goal": "Serve models as APIs, containers, and serverless functions.",
+            "prerequisites": [
+                "ml-fundamentals",
+                "mlops"
+            ],
+            "objectives": [
+                "Build a REST API with Flask or FastAPI",
+                "Containerise the API with Docker",
+                "Deploy to cloud (AWS, GCP, Azure) or local Kubernetes",
+                "Implement CI/CD for model serving"
+            ],
+            "key_concepts": [
+                "APIs",
+                "FastAPI",
+                "Docker",
+                "Kubernetes",
+                "CI/CD"
+            ],
+            "modules": [
+                {
+                    "id": "deploy-m1",
+                    "title": "Serving Models via APIs",
+                    "description": "Turn your trained model into a live API.",
+                    "skills": [
+                        "deployment"
+                    ],
+                    "prerequisites": [],
+                    "objectives": [
+                        "Build a Flask/FastAPI endpoint that loads a saved model and returns predictions",
+                        "Add input validation and error handling",
+                        "Test the API with requests"
+                    ],
+                    "key_concepts": [
+                        "REST API",
+                        "Flask",
+                        "FastAPI",
+                        "Serialization"
+                    ],
+                    "resources": [
+                        {
+                            "id": "r51",
+                            "title": "FastAPI Documentation",
+                            "url": "https://fastapi.tiangolo.com/",
+                            "type": "official-docs",
+                            "official": true,
+                            "level": "intermediate",
+                            "desc": "The modern, high-performance Python web framework for building APIs — perfect for ML model serving.",
+                            "tags": [
+                                "fastapi",
+                                "api",
+                                "deployment"
+                            ],
+                            "estimated_minutes": 90,
+                            "definition": "FastAPI is a modern, fast web framework for building APIs with Python based on standard type hints, ideal for serving ML models.",
+                            "examples": "```python\nfrom fastapi import FastAPI\nfrom pydantic import BaseModel\napp = FastAPI()\n\nclass Input(BaseModel):\n    feature1: float\n\n@app.post('/predict')\ndef predict(data: Input):\n    return {'prediction': model.predict([[data.feature1]]).tolist()}\n```",
+                            "notes": "Use Pydantic for request validation. The auto-generated interactive API docs are a huge time-saver."
+                        }
+                    ]
+                },
+                {
+                    "id": "deploy-m2",
+                    "title": "Containerisation & Orchestration",
+                    "description": "Package your API in a Docker container and deploy to Kubernetes.",
+                    "skills": [
+                        "deployment"
+                    ],
+                    "prerequisites": [],
+                    "objectives": [
+                        "Write a Dockerfile for your FastAPI app",
+                        "Build and run the container locally",
+                        "Deploy to a Kubernetes cluster (minikube or cloud)"
+                    ],
+                    "key_concepts": [
+                        "Docker",
+                        "Kubernetes",
+                        "Containerisation"
+                    ],
+                    "resources": [
+                        {
+                            "id": "r52",
+                            "title": "Docker Documentation",
+                            "url": "https://docs.docker.com/",
+                            "type": "official-docs",
+                            "official": true,
+                            "level": "intermediate",
+                            "desc": "The complete guide to containerising applications — essential for deployment.",
+                            "tags": [
+                                "docker",
+                                "container"
+                            ],
+                            "estimated_minutes": 90,
+                            "definition": "Docker is a platform for developing, shipping, and running applications inside lightweight containers.",
+                            "examples": "```dockerfile\nFROM python:3.9-slim\nWORKDIR /app\nCOPY requirements.txt .\nRUN pip install -r requirements.txt\nCOPY . .\nCMD [\"uvicorn\", \"app:app\", \"--host\", \"0.0.0.0\"]\n```",
+                            "notes": "Use multi-stage builds to keep image sizes small. Always run containers with non-root users for security."
+                        },
+                        {
+                            "id": "r53",
+                            "title": "Kubernetes Documentation",
+                            "url": "https://kubernetes.io/docs/home/",
+                            "type": "official-docs",
+                            "official": true,
+                            "level": "advanced",
+                            "desc": "The industry standard for container orchestration — scale and manage your microservices.",
+                            "tags": [
+                                "kubernetes",
+                                "orchestration"
+                            ],
+                            "estimated_minutes": 120,
+                            "definition": "Kubernetes is an open-source system for automating deployment, scaling, and management of containerised applications.",
+                            "examples": "Define a deployment and a service to expose your model API, then scale with horizontal pod autoscaling.",
+                            "notes": "Start with minikube locally and gradually move to managed services (GKE, EKS, AKS)."
+                        }
+                    ]
+                }
+            ],
+            "capstone": {
+                "title": "Deploy a Model as a REST API",
+                "description": "Train a model, save it, build a FastAPI endpoint, containerise it with Docker, and deploy it to a cloud service (or locally with docker-compose).",
+                "deliverable": "A public API endpoint (or documented local setup) with a `/predict` route.",
+                "skills": [
+                    "deployment"
+                ]
+            }
+        },
+        {
+            "id": "big-data",
+            "order": 14,
+            "title": "Big Data Processing",
+            "goal": "Handle large-scale data with distributed frameworks.",
+            "prerequisites": [
+                "pandas-dataframes",
+                "sql"
+            ],
+            "objectives": [
+                "Understand the MapReduce paradigm",
+                "Use PySpark for large-scale data processing",
+                "Optimise Spark jobs (partitioning, caching)",
+                "Integrate Spark with SQL and MLlib"
+            ],
+            "key_concepts": [
+                "Spark",
+                "PySpark",
+                "RDD",
+                "DataFrame",
+                "MLlib"
+            ],
+            "modules": [
+                {
+                    "id": "bd-m1",
+                    "title": "PySpark Fundamentals",
+                    "description": "Work with Spark DataFrames and SQL for big data.",
+                    "skills": [
+                        "big-data"
+                    ],
+                    "prerequisites": [],
+                    "objectives": [
+                        "Set up a Spark session",
+                        "Load and transform data with Spark DataFrames",
+                        "Use Spark SQL for queries",
+                        "Apply MLlib for distributed machine learning"
+                    ],
+                    "key_concepts": [
+                        "SparkSession",
+                        "DataFrame",
+                        "Spark SQL",
+                        "MLlib"
+                    ],
+                    "resources": [
+                        {
+                            "id": "r54",
+                            "title": "Apache Spark Official Documentation",
+                            "url": "https://spark.apache.org/docs/latest/",
+                            "type": "official-docs",
+                            "official": true,
+                            "level": "intermediate",
+                            "desc": "The complete reference for Apache Spark — including PySpark API, SQL, and MLlib.",
+                            "tags": [
+                                "spark",
+                                "pyspark"
+                            ],
+                            "estimated_minutes": 150,
+                            "definition": "Apache Spark is a unified analytics engine for large-scale data processing with high-level APIs in Python, Java, Scala, and R.",
+                            "examples": "```python\nfrom pyspark.sql import SparkSession\nspark = SparkSession.builder.appName('example').getOrCreate()\ndf = spark.read.csv('data.csv', header=True, inferSchema=True)\ndf.groupBy('category').count().show()\n```",
+                            "notes": "Use DataFrames over RDDs for better optimisation. Caching is key for iterative algorithms."
+                        },
+                        {
+                            "id": "r55",
+                            "title": "Databricks Community Edition",
+                            "url": "https://databricks.com/try-databricks",
+                            "type": "tool",
+                            "official": true,
+                            "level": "beginner",
+                            "desc": "Free cloud-based Spark environment with notebooks and auto-scaling — perfect for practice.",
+                            "tags": [
+                                "databricks",
+                                "spark",
+                                "cloud"
+                            ],
+                            "estimated_minutes": 30,
+                            "definition": "Databricks is a unified data analytics platform built by the original creators of Spark, with a free Community Edition.",
+                            "examples": "Sign up for free, create a notebook, and start writing PySpark code immediately.",
+                            "notes": "Databricks is widely used in industry and ideal for learning without setting up your own cluster."
+                        }
+                    ]
+                }
+            ],
+            "capstone": {
+                "title": "Analyse a Large Dataset with PySpark",
+                "description": "Load a dataset larger than memory (e.g., a public dataset from Kaggle), perform cleaning, aggregation, and build a simple model using MLlib.",
+                "deliverable": "A notebook with PySpark code and a summary of insights.",
+                "skills": [
+                    "big-data"
+                ]
+            }
+        },
+        {
+            "id": "practice",
+            "order": 15,
+            "title": "Practice & Competitions",
+            "goal": "Apply everything to real, messy, public datasets, and validate results rigorously.",
+            "prerequisites": [
+                "ml-fundamentals",
+                "pandas-dataframes",
+                "sql"
+            ],
+            "objectives": [
+                "Solve real-world data problems on Kaggle",
+                "Build a portfolio of projects",
+                "Learn feature engineering and model ensembling",
+                "Design and analyse a controlled experiment",
+                "Communicate findings effectively"
+            ],
+            "key_concepts": [
+                "Kaggle",
+                "Feature Engineering",
+                "Ensembling",
+                "A/B Testing",
+                "Portfolio"
+            ],
+            "modules": [
+                {
+                    "id": "p-m1",
+                    "title": "Kaggle Learn Courses",
+                    "description": "Short, free, hands-on courses covering pandas, ML, deep learning, and SQL with real notebooks.",
+                    "skills": [
+                        "kaggle-practice"
+                    ],
+                    "prerequisites": [],
+                    "objectives": [
+                        "Complete the Intro to Machine Learning and Intermediate ML courses",
+                        "Apply what you learn to competitions"
+                    ],
+                    "key_concepts": [
+                        "Kaggle Learn",
+                        "Interactive Notebooks"
+                    ],
+                    "resources": [
+                        {
+                            "id": "r36",
+                            "title": "Kaggle Learn",
+                            "url": "https://www.kaggle.com/learn",
+                            "type": "course",
+                            "official": true,
+                            "level": "beginner",
+                            "desc": "Short, free, hands-on courses built by Kaggle covering pandas, ML, deep learning, and SQL with real notebooks.",
+                            "tags": [
+                                "kaggle",
+                                "free",
+                                "notebooks"
+                            ],
+                            "estimated_minutes": 600,
+                            "definition": "Kaggle Learn provides short, free, interactive courses covering Python, pandas, machine learning, deep learning, and SQL with real-world datasets and in-browser coding.",
+                            "examples": "Courses include: Intro to Python, Pandas, Intermediate Machine Learning, Feature Engineering, and Intro to SQL.",
+                            "notes": "Bite-sized and perfect for learning on the go."
+                        },
+                        {
+                            "id": "r37",
+                            "title": "Kaggle Competitions",
+                            "url": "https://www.kaggle.com/competitions",
+                            "type": "practice",
+                            "official": true,
+                            "level": "intermediate",
+                            "desc": "Real, messy datasets with a leaderboard — the fastest way to find out what you don't actually understand yet.",
+                            "tags": [
+                                "kaggle",
+                                "competitions"
+                            ],
+                            "estimated_minutes": 600,
+                            "definition": "Kaggle competitions are structured challenges where you build machine learning models against real-world datasets and compete on a leaderboard.",
+                            "examples": "Start with 'Getting Started' competitions: Titanic, Housing Prices, Spaceship Titanic.",
+                            "notes": "Don't focus solely on the leaderboard — read discussions and study winning solutions."
+                        }
+                    ]
+                },
+                {
+                    "id": "p-m2",
+                    "title": "Real Datasets",
+                    "description": "Sources of clean and messy public data for practicing every stage of the pipeline.",
+                    "skills": [
+                        "real-datasets"
+                    ],
+                    "prerequisites": [],
+                    "objectives": [
+                        "Find datasets on Kaggle, UCI, and Google Dataset Search",
+                        "Perform EDA and build models on unfamiliar data"
+                    ],
+                    "key_concepts": [
+                        "Data Sources",
+                        "EDA",
+                        "Data Diversity"
+                    ],
+                    "resources": [
+                        {
+                            "id": "r38",
+                            "title": "Kaggle Datasets",
+                            "url": "https://www.kaggle.com/datasets",
+                            "type": "practice",
+                            "official": true,
+                            "level": "beginner",
+                            "desc": "Thousands of public datasets for practicing cleaning, visualization, and modeling on real-world data.",
+                            "tags": [
+                                "kaggle",
+                                "datasets"
+                            ],
+                            "estimated_minutes": 30,
+                            "definition": "Kaggle Datasets is the largest collection of public datasets for data science practice.",
+                            "examples": "Search for datasets by keyword, popularity, or upload date.",
+                            "notes": "Start with a dataset you're curious about — passion drives learning."
+                        },
+                        {
+                            "id": "r39",
+                            "title": "UCI Machine Learning Repository",
+                            "url": "https://archive.ics.uci.edu",
+                            "type": "practice",
+                            "official": true,
+                            "level": "beginner",
+                            "desc": "One of the oldest and most respected sources of clean, well-documented datasets for classic ML practice.",
+                            "tags": [
+                                "datasets",
+                                "uci"
+                            ],
+                            "estimated_minutes": 30,
+                            "definition": "The UCI Machine Learning Repository is one of the oldest and most respected collections of datasets for ML research and education.",
+                            "examples": "Popular datasets: Iris, Wine, Adult Census, Boston Housing, Breast Cancer Wisconsin.",
+                            "notes": "UCI datasets are clean and well-documented, excellent for learning and benchmarking."
+                        },
+                        {
+                            "id": "r40",
+                            "title": "Google Dataset Search",
+                            "url": "https://datasetsearch.research.google.com",
+                            "type": "tool",
+                            "official": true,
+                            "level": "beginner",
+                            "desc": "A search engine specifically for finding public datasets across the web on almost any topic.",
+                            "tags": [
+                                "datasets",
+                                "google",
+                                "search"
+                            ],
+                            "estimated_minutes": 15,
+                            "definition": "Google Dataset Search is a search engine designed specifically for finding public datasets across the internet.",
+                            "examples": "Search for 'COVID-19', 'climate change', 'stock prices', 'satellite imagery'.",
+                            "notes": "Use filters (format, type, location) to narrow down results. Always check the dataset's license."
+                        }
+                    ]
+                },
+                {
+                    "id": "p-m3",
+                    "title": "A/B Testing & Experiment Design",
+                    "description": "How to prove a change actually caused an effect, not just correlated with one.",
+                    "skills": [
+                        "ab-testing"
+                    ],
+                    "prerequisites": [
+                        "statistics"
+                    ],
+                    "objectives": [
+                        "Define a hypothesis, primary metric, and minimum detectable effect before launch",
+                        "Calculate the required sample size for a target power",
+                        "Run a significance test and interpret confidence intervals correctly",
+                        "Recognise common pitfalls (peeking, multiple comparisons, novelty effects)"
+                    ],
+                    "key_concepts": [
+                        "Hypothesis",
+                        "Sample Size",
+                        "Statistical Power",
+                        "p-values",
+                        "Peeking"
+                    ],
+                    "resources": [
+                        {
+                            "id": "r66",
+                            "title": "Trustworthy Online Controlled Experiments (Book Companion Site)",
+                            "url": "https://exp-platform.com/",
+                            "type": "blog",
+                            "official": false,
+                            "level": "intermediate",
+                            "desc": "Companion resources for the standard reference book on A/B testing at scale, written by experimentation platform engineers from Microsoft, Google, and LinkedIn.",
+                            "tags": [
+                                "ab-testing",
+                                "experimentation"
+                            ],
+                            "estimated_minutes": 60,
+                            "definition": "This site accompanies the book 'Trustworthy Online Controlled Experiments' and shares practical lessons on running statistically valid experiments at scale, including common pitfalls and organisational practices.",
+                            "examples": "Covers real case studies of misleading experiment results caused by novelty effects, sample ratio mismatch, and underpowered tests.",
+                            "notes": "Even a summary or table of contents review is worth it — most practical A/B testing mistakes are covered here."
+                        },
+                        {
+                            "id": "r67",
+                            "title": "statsmodels: Power and Sample Size Calculations",
+                            "url": "https://www.statsmodels.org/stable/stats.html#power-and-sample-size-calculations",
+                            "type": "official-docs",
+                            "official": true,
+                            "level": "intermediate",
+                            "desc": "The official reference for computing statistical power and required sample size in Python before you run an experiment.",
+                            "tags": [
+                                "ab-testing",
+                                "statsmodels",
+                                "power"
+                            ],
+                            "estimated_minutes": 45,
+                            "definition": "statsmodels' power module provides functions to calculate the statistical power of a test, or the sample size needed to detect an effect of a given size at a given significance level.",
+                            "examples": "```python\nfrom statsmodels.stats.power import NormalIndPower\nanalysis = NormalIndPower()\nn = analysis.solve_power(effect_size=0.2, alpha=0.05, power=0.8)\n```",
+                            "notes": "Always compute sample size before launching a test — running until you 'see significance' invalidates the result."
+                        }
+                    ]
+                }
+            ],
+            "capstone": {
+                "title": "Enter a Kaggle Competition",
+                "description": "Submit at least one entry to an active or 'Getting Started' Kaggle competition and document your approach.",
+                "deliverable": "A public notebook explaining your feature choices and model.",
+                "skills": [
+                    "kaggle-practice",
+                    "real-datasets",
+                    "communication"
+                ]
+            }
+        },
+        {
+            "id": "courses",
+            "order": 16,
+            "title": "Structured Certifications",
+            "goal": "Optional, but useful signal and structure for employers.",
+            "prerequisites": [],
+            "objectives": [
+                "Complete a professional certification (IBM, Google, etc.)",
+                "Build a credential portfolio"
+            ],
+            "key_concepts": [
+                "Certifications",
+                "Career Development"
+            ],
+            "modules": [
+                {
+                    "id": "c-m1",
+                    "title": "Professional Certificates",
+                    "description": "Paid, structured, multi-course programs that carry recognizable names on a resume.",
+                    "skills": [
+                        "certification"
+                    ],
+                    "prerequisites": [],
+                    "objectives": [
+                        "Enroll in and complete the IBM Data Science Professional Certificate",
+                        "Enroll in and complete the Google Data Analytics Professional Certificate"
+                    ],
+                    "key_concepts": [
+                        "IBM",
+                        "Google",
+                        "Coursera"
+                    ],
+                    "resources": [
+                        {
+                            "id": "r41",
+                            "title": "IBM Data Science Professional Certificate",
+                            "url": "https://www.coursera.org/professional-certificates/ibm-data-science",
+                            "type": "certification",
+                            "official": true,
+                            "level": "beginner",
+                            "desc": "A structured, official multi-course program covering Python, SQL, visualization, and ML end to end.",
+                            "tags": [
+                                "ibm",
+                                "certificate",
+                                "coursera"
+                            ],
+                            "estimated_minutes": 6000,
+                            "definition": "The IBM Data Science Professional Certificate is a 10-course program on Coursera covering data science fundamentals, Python, SQL, visualization, ML, and a capstone project.",
+                            "examples": "Courses include: Python for Data Science, Data Analysis with Python, Data Visualization with Python, Machine Learning with Python, and a final capstone.",
+                            "notes": "Rigorous but well-structured — a great option for beginners looking for a guided curriculum with a recognized name."
+                        },
+                        {
+                            "id": "r42",
+                            "title": "Google Data Analytics Professional Certificate",
+                            "url": "https://www.coursera.org/professional-certificates/google-data-analytics",
+                            "type": "certification",
+                            "official": true,
+                            "level": "beginner",
+                            "desc": "Google's own entry-level certificate — strong on the analytics and stakeholder-communication side.",
+                            "tags": [
+                                "google",
+                                "certificate",
+                                "coursera"
+                            ],
+                            "estimated_minutes": 6000,
+                            "definition": "Google's Data Analytics Professional Certificate is an 8-course program on Coursera focused on the analytics side of data science: cleaning, analysis, visualization, and communication.",
+                            "examples": "Courses include: Foundations of Data Analytics, Prepare Data for Exploration, Process Data from Dirty to Clean, and Analysis & Visualization.",
+                            "notes": "Less technical than IBM's (no ML) but stronger on communication and stakeholder management."
+                        }
+                    ]
+                },
+                {
+                    "id": "c-m2",
+                    "title": "Free Certifications",
+                    "description": "The same structured-learning benefit, at zero cost.",
+                    "skills": [
+                        "certification"
+                    ],
+                    "prerequisites": [],
+                    "objectives": [
+                        "Earn the freeCodeCamp Data Analysis with Python certification",
+                        "Explore other free certifications (e.g., Harvard CS50, MIT OpenCourseWare)"
+                    ],
+                    "key_concepts": [
+                        "FreeCodeCamp",
+                        "OpenCourseWare"
+                    ],
+                    "resources": [
+                        {
+                            "id": "r43",
+                            "title": "freeCodeCamp: Data Analysis with Python",
+                            "url": "https://www.freecodecamp.org/learn/data-analysis-with-python/",
+                            "type": "course",
+                            "official": true,
+                            "level": "beginner",
+                            "desc": "A completely free certification covering NumPy, pandas, and Matplotlib through graded projects.",
+                            "tags": [
+                                "freecodecamp",
+                                "free",
+                                "certificate"
+                            ],
+                            "estimated_minutes": 1800,
+                            "definition": "freeCodeCamp's Data Analysis with Python certification is a free, project-based curriculum covering NumPy, pandas, and Matplotlib with a final project.",
+                            "examples": "Includes NumPy array operations, pandas data manipulation, Matplotlib visualization, and a final project analyzing a real dataset.",
+                            "notes": "Entirely free and nonprofit; recognized by many employers, especially in open-source and bootcamp ecosystems."
+                        }
+                    ]
+                }
+            ],
+            "capstone": {
+                "title": "Finish One Certificate",
+                "description": "Pick exactly one certification program from this module and complete it end-to-end rather than starting several.",
+                "deliverable": "A certificate URL or badge added to your GitHub profile or resume.",
+                "skills": [
+                    "certification"
+                ]
+            }
+        },
+        {
+            "id": "community",
+            "order": 17,
+            "title": "Community & Staying Current",
+            "goal": "Ask questions, read what's new, act responsibly, and not learn in isolation.",
+            "prerequisites": [],
+            "objectives": [
+                "Engage with the data science community",
+                "Stay updated with new tools and research",
+                "Apply ethical judgment to data and model decisions",
+                "Share your knowledge through writing and presentations"
+            ],
+            "key_concepts": [
+                "Community",
+                "Networking",
+                "Ethics",
+                "Communication"
+            ],
+            "modules": [
+                {
+                    "id": "co-m1",
+                    "title": "Where the Answers Live",
+                    "description": "Places to get unstuck and to see how experienced practitioners actually think.",
+                    "skills": [
+                        "communication"
+                    ],
+                    "prerequisites": [],
+                    "objectives": [
+                        "Post and answer questions on Kaggle Discussions",
+                        "Join r/datascience for career and tooling discussions",
+                        "Use Cross Validated for rigorous statistical questions"
+                    ],
+                    "key_concepts": [
+                        "Forums",
+                        "Q&A",
+                        "Networking"
+                    ],
+                    "resources": [
+                        {
+                            "id": "r44",
+                            "title": "Kaggle Discussions",
+                            "url": "https://www.kaggle.com/discussions",
+                            "type": "community",
+                            "official": true,
+                            "level": "all",
+                            "desc": "Where top competitors explain their approach after competitions end — some of the best applied ML writing anywhere.",
+                            "tags": [
+                                "kaggle",
+                                "discussion"
+                            ],
+                            "estimated_minutes": 30,
+                            "definition": "Kaggle Discussions is the forum where the Kaggle community discusses competition strategies, career advice, and more.",
+                            "examples": "Browse 'Getting Started' discussions for beginner-friendly advice, or 'Featured' discussions for advanced techniques.",
+                            "notes": "Engage with the community: ask questions, share your work, and learn from others."
+                        },
+                        {
+                            "id": "r45",
+                            "title": "r/datascience",
+                            "url": "https://www.reddit.com/r/datascience/",
+                            "type": "community",
+                            "official": false,
+                            "level": "all",
+                            "desc": "Career advice, tooling debates, and reality checks from people actually working as data scientists.",
+                            "tags": [
+                                "reddit",
+                                "career"
+                            ],
+                            "estimated_minutes": 20,
+                            "definition": "The r/datascience subreddit is a community discussing career paths, tooling, industry news, and resources.",
+                            "examples": "Popular threads include career transition stories and framework comparisons.",
+                            "notes": "Take advice with a grain of salt — filter by 'Top' and 'Year' for the most thoughtful discussions."
+                        },
+                        {
+                            "id": "r46",
+                            "title": "Cross Validated (Stats Stack Exchange)",
+                            "url": "https://stats.stackexchange.com",
+                            "type": "community",
+                            "official": true,
+                            "level": "all",
+                            "desc": "The best place on the internet to get a rigorous answer to a statistics or ML theory question.",
+                            "tags": [
+                                "stackexchange",
+                                "statistics"
+                            ],
+                            "estimated_minutes": 20,
+                            "definition": "Cross Validated is the Stack Exchange site for statistics, machine learning, and data science questions.",
+                            "examples": "Questions like 'What is the difference between L1 and L2 regularization?'",
+                            "notes": "High signal-to-noise ratio — answers are often detailed and cited."
+                        }
+                    ]
+                },
+                {
+                    "id": "co-m2",
+                    "title": "Ongoing Learning",
+                    "description": "Recorded talks from real practitioners, useful long after any single course ends.",
+                    "skills": [
+                        "communication"
+                    ],
+                    "prerequisites": [],
+                    "objectives": [
+                        "Watch PyData conference talks on YouTube",
+                        "Subscribe to newsletters (Data Elixir, O'Reilly Radar)"
+                    ],
+                    "key_concepts": [
+                        "Conferences",
+                        "Talks",
+                        "Continuous Learning"
+                    ],
+                    "resources": [
+                        {
+                            "id": "r47",
+                            "title": "PyData YouTube Channel",
+                            "url": "https://www.youtube.com/user/PyDataTV",
+                            "type": "video",
+                            "official": true,
+                            "level": "all",
+                            "desc": "Recorded conference talks from the PyData community — real practitioners presenting real solutions.",
+                            "tags": [
+                                "pydata",
+                                "conference",
+                                "video"
+                            ],
+                            "estimated_minutes": 45,
+                            "definition": "The PyData YouTube channel hosts recordings of talks from PyData conferences around the world.",
+                            "examples": "Talks on deploying models to production, building dashboards, and implementing transformers.",
+                            "notes": "A 30-minute PyData talk is often more valuable than reading several blog posts."
+                        }
+                    ]
+                },
+                {
+                    "id": "co-m3",
+                    "title": "Data Ethics & Responsible AI",
+                    "description": "The judgment calls that don't show up in a metrics dashboard but matter just as much.",
+                    "skills": [
+                        "data-ethics"
+                    ],
+                    "prerequisites": [],
+                    "objectives": [
+                        "Identify common sources of bias in data collection and labeling",
+                        "Audit a model's performance across demographic subgroups",
+                        "Understand privacy considerations (consent, anonymisation, data minimisation)",
+                        "Document a model's limitations honestly (a model card)"
+                    ],
+                    "key_concepts": [
+                        "Bias",
+                        "Fairness",
+                        "Privacy",
+                        "Model Cards",
+                        "Consent"
+                    ],
+                    "resources": [
+                        {
+                            "id": "r72",
+                            "title": "Google's People + AI Guidebook",
+                            "url": "https://pair.withgoogle.com/guidebook/",
+                            "type": "official-docs",
+                            "official": true,
+                            "level": "intermediate",
+                            "desc": "Google's practical guidebook for designing human-centered, responsible AI products, with worksheets and real examples.",
+                            "tags": [
+                                "ethics",
+                                "responsible-ai",
+                                "google"
+                            ],
+                            "estimated_minutes": 90,
+                            "definition": "The People + AI Guidebook is Google's design guide for building human-centered AI products, covering setting the right expectations, gathering good data, and planning for errors and fairness.",
+                            "examples": "Includes worksheets for mapping out failure modes and defining what 'success' means for different user groups before a model ships.",
+                            "notes": "Read this before you build, not after something goes wrong — most of its value is in the upfront design questions it forces you to ask."
+                        }
+                    ]
+                }
+            ],
+            "capstone": {
+                "title": "Publish One Explainer",
+                "description": "Write and publish a short blog post or notebook explaining one concept you learned, in your own words.",
+                "deliverable": "A published post or public notebook link.",
+                "skills": [
+                    "communication"
+                ]
+            }
+        }
+    ]
+}

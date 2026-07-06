@@ -1,0 +1,1941 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Data Science LMS — Senior Engineer Track</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Spectral:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+        rel="stylesheet" />
+    <style>
+        /* ── reset & base ── */
+        :root {
+            --ink: #0B1220;
+            --sidebar: #0E1726;
+            --card: #151F30;
+            --card-hover: #1A2740;
+            --line: rgba(231, 226, 211, 0.08);
+            --line-strong: rgba(231, 226, 211, 0.16);
+            --gold: #E8B93E;
+            --gold-dim: rgba(232, 185, 62, 0.30);
+            --blue: #4C87B5;
+            --green: #6FBF8B;
+            --red: #D9776B;
+            --text: #E7E2D3;
+            --muted: #8C93A6;
+            --muted-dim: #5C6478;
+            --radius: 12px;
+            --modal-overlay: rgba(11, 18, 32, 0.90);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: var(--ink);
+            color: var(--text);
+            font-family: 'Inter', system-ui, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button,
+        select {
+            font-family: inherit;
+            cursor: pointer;
+        }
+
+        .mono {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--line-strong);
+            border-radius: 999px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--ink);
+        }
+
+        /* ── layout ── */
+        .app {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* ── sidebar ── */
+        .sidebar {
+            width: 280px;
+            flex-shrink: 0;
+            background: var(--sidebar);
+            border-right: 1px solid var(--line);
+            padding: 22px 16px;
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            overflow-y: auto;
+            z-index: 10;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 0 6px 18px;
+            border-bottom: 1px solid var(--line);
+            margin-bottom: 16px;
+        }
+
+        .brand-mark {
+            width: 34px;
+            height: 34px;
+            border-radius: 9px;
+            background: linear-gradient(135deg, var(--gold), var(--blue));
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Spectral', serif;
+            font-weight: 700;
+            color: #0B1220;
+            font-size: 17px;
+        }
+
+        .brand-text {
+            font-family: 'Spectral', serif;
+            font-size: 15px;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .brand-text span {
+            display: block;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 9px;
+            font-weight: 500;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 0.07em;
+            margin-top: 2px;
+        }
+
+        .overall-progress {
+            padding: 0 6px 16px;
+            border-bottom: 1px solid var(--line);
+            margin-bottom: 14px;
+        }
+
+        .overall-progress .label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--muted-dim);
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 4px;
+        }
+
+        .overall-progress .num {
+            font-family: 'Spectral', serif;
+            font-size: 22px;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .track {
+            height: 6px;
+            border-radius: 999px;
+            background: var(--line-strong);
+            overflow: hidden;
+            margin-top: 8px;
+        }
+
+        .fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--gold), var(--blue));
+            width: 0%;
+            transition: width .4s ease;
+        }
+
+        .hours-sub {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10.5px;
+            color: var(--muted-dim);
+            margin-top: 6px;
+        }
+
+        .nav-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--muted-dim);
+            padding: 0 6px;
+            margin: 14px 0 8px;
+        }
+
+        #phaseNav {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .phase-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            width: 100%;
+            background: transparent;
+            border: none;
+            color: var(--muted);
+            padding: 9px 8px;
+            border-radius: 8px;
+            text-align: left;
+            font-size: 12.6px;
+            transition: background .15s, color .15s;
+        }
+
+        .phase-item:hover {
+            background: rgba(231, 226, 211, 0.05);
+            color: var(--text);
+        }
+
+        .phase-item.active {
+            background: rgba(232, 185, 62, 0.12);
+            color: var(--gold);
+        }
+
+        .phase-num {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            border: 1px solid var(--line-strong);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            color: var(--muted-dim);
+            transition: border-color .15s, background .15s, color .15s;
+        }
+
+        .phase-item.active .phase-num {
+            border-color: var(--gold);
+            color: var(--gold);
+        }
+
+        .phase-item.complete .phase-num {
+            background: var(--green);
+            border-color: var(--green);
+            color: #0B1220;
+        }
+
+        .phase-item .ptitle {
+            flex: 1;
+            line-height: 1.25;
+        }
+
+        .phase-item .pcount {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 9.5px;
+            color: var(--muted-dim);
+        }
+
+        .phase-mini-track {
+            height: 3px;
+            background: var(--line-strong);
+            border-radius: 999px;
+            margin: 2px 8px 6px;
+            overflow: hidden;
+        }
+
+        .phase-mini-fill {
+            height: 100%;
+            background: var(--gold-dim);
+            transition: width .3s ease;
+        }
+
+        /* ── main ── */
+        .main {
+            flex: 1;
+            min-width: 0;
+            padding: 26px 32px 60px;
+        }
+
+        .topbar h1 {
+            font-family: 'Spectral', serif;
+            font-size: 24px;
+            margin: 0 0 4px;
+            color: #fff;
+        }
+
+        .topbar .phase-goal {
+            margin: 0 0 22px;
+            color: var(--muted);
+            font-size: 13px;
+            max-width: 64ch;
+        }
+
+        .topbar .phase-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px 24px;
+            margin-bottom: 22px;
+            font-size: 12px;
+            color: var(--muted-dim);
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .topbar .phase-meta span strong {
+            color: var(--muted);
+            font-weight: 500;
+        }
+
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+            margin-bottom: 22px;
+        }
+
+        .stat-card {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            padding: 15px 17px;
+        }
+
+        .stat-card .label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.07em;
+            color: var(--muted-dim);
+        }
+
+        .stat-card .value {
+            font-family: 'Spectral', serif;
+            font-size: 23px;
+            font-weight: 700;
+            color: #fff;
+            margin-top: 5px;
+        }
+
+        .stat-card .sub {
+            font-size: 11px;
+            color: var(--muted);
+            margin-top: 2px;
+        }
+
+        .controls {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+        }
+
+        .search-box {
+            flex: 1;
+            min-width: 220px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--card);
+            border: 1px solid var(--line-strong);
+            border-radius: 9px;
+            padding: 9px 14px;
+        }
+
+        .search-box input {
+            flex: 1;
+            background: transparent;
+            border: 0;
+            outline: 0;
+            color: var(--text);
+            font-size: 13.5px;
+        }
+
+        .search-box input::placeholder {
+            color: var(--muted-dim);
+        }
+
+        select {
+            background: var(--card);
+            color: var(--text);
+            border: 1px solid var(--line-strong);
+            border-radius: 9px;
+            padding: 9px 12px;
+            font-size: 12px;
+        }
+
+        select option {
+            background: var(--card);
+        }
+
+        /* ── capstone banner ── */
+        .capstone-card {
+            background: linear-gradient(135deg, rgba(232, 185, 62, 0.08), rgba(76, 135, 181, 0.06));
+            border: 1px solid var(--gold-dim);
+            border-radius: var(--radius);
+            padding: 18px 20px;
+            margin-bottom: 22px;
+            display: flex;
+            justify-content: space-between;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+
+        .capstone-card .cap-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.09em;
+            color: var(--gold);
+            margin-bottom: 6px;
+        }
+
+        .capstone-card h3 {
+            font-family: 'Spectral', serif;
+            font-size: 17px;
+            color: #fff;
+            margin: 0 0 6px;
+        }
+
+        .capstone-card p {
+            margin: 0;
+            font-size: 12.5px;
+            color: var(--muted);
+            max-width: 60ch;
+            line-height: 1.55;
+        }
+
+        .capstone-card .deliverable {
+            margin-top: 8px;
+            font-size: 11.5px;
+            color: var(--muted-dim);
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .capstone-skills {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            align-content: flex-start;
+            max-width: 220px;
+        }
+
+        /* ── modules ── */
+        .module-block {
+            margin-bottom: 28px;
+        }
+
+        .module-head {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 4px;
+            flex-wrap: wrap;
+        }
+
+        .module-head h2 {
+            font-family: 'Spectral', serif;
+            font-size: 17px;
+            color: #fff;
+            margin: 0;
+        }
+
+        .module-desc {
+            font-size: 12.5px;
+            color: var(--muted);
+            margin: 2px 0 12px;
+            max-width: 70ch;
+        }
+
+        .module-progress {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            color: var(--muted-dim);
+        }
+
+        .module-meta-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px 12px;
+            font-size: 11px;
+            color: var(--muted-dim);
+            margin-bottom: 10px;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .module-meta-tags .tag {
+            color: var(--muted);
+            background: rgba(231, 226, 211, 0.04);
+            padding: 2px 10px;
+            border-radius: 999px;
+            border: 1px solid var(--line-strong);
+        }
+
+        #resultMeta {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            color: var(--muted-dim);
+            margin-bottom: 14px;
+        }
+
+        .resource-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+        }
+
+        /* ── resource card ── */
+        .card {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            padding: 16px 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            transition: border-color .15s ease, background .15s ease, transform .12s ease;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .card:hover {
+            border-color: var(--gold-dim);
+            background: var(--card-hover);
+            transform: translateY(-2px);
+        }
+
+        .card-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 8px;
+        }
+
+        .card-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #fff;
+            line-height: 1.3;
+        }
+
+        .card-title:hover {
+            color: var(--gold);
+        }
+
+        .card-domain {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            color: var(--muted-dim);
+            margin-top: 2px;
+        }
+
+        .card-desc {
+            font-size: 12.3px;
+            color: var(--muted);
+            line-height: 1.5;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .card-meta-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 6px;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .badge-row {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 9.5px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 3px 8px;
+            border-radius: 999px;
+            border: 1px solid var(--line-strong);
+            color: var(--muted);
+            cursor: default;
+        }
+
+        .badge.official {
+            color: var(--gold);
+            border-color: var(--gold-dim);
+        }
+
+        .badge.time {
+            color: var(--blue);
+            border-color: rgba(76, 135, 181, 0.35);
+        }
+
+        .icon-btn {
+            background: transparent;
+            border: 1px solid var(--line-strong);
+            color: var(--muted);
+            width: 26px;
+            height: 26px;
+            border-radius: 7px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: border-color .15s, color .15s;
+            font-size: 14px;
+        }
+
+        .icon-btn:hover {
+            border-color: var(--gold-dim);
+            color: var(--gold);
+        }
+
+        .check {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10.5px;
+            color: var(--muted-dim);
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .check input {
+            accent-color: var(--gold);
+            width: 13px;
+            height: 13px;
+            cursor: pointer;
+        }
+
+        .card.explored {
+            opacity: 0.5;
+        }
+
+        .card.explored .card-title {
+            text-decoration: line-through;
+            text-decoration-color: var(--gold-dim);
+        }
+
+        /* ── skills panel ── */
+        .skills-panel {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            padding: 18px 20px;
+            margin-top: 8px;
+            margin-bottom: 26px;
+        }
+
+        .skills-panel-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .skills-panel-head h3 {
+            font-family: 'Spectral', serif;
+            font-size: 15.5px;
+            color: #fff;
+            margin: 0;
+        }
+
+        .skills-compact-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px 8px;
+        }
+
+        .skill-chip {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10.5px;
+            padding: 5px 10px;
+            border-radius: 999px;
+            border: 1px solid var(--line-strong);
+            color: var(--muted-dim);
+            transition: border-color .2s, color .2s, background .2s, transform .15s;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .skill-chip:hover {
+            transform: scale(1.04);
+            background: rgba(231, 226, 211, 0.04);
+        }
+
+        .skill-chip.unlocked {
+            border-color: var(--green);
+            color: var(--green);
+            background: rgba(111, 191, 139, 0.08);
+        }
+
+        .skill-chip.partial {
+            border-color: var(--gold-dim);
+            color: var(--gold);
+        }
+
+        .skills-view-all {
+            background: transparent;
+            border: 1px solid var(--line-strong);
+            color: var(--muted);
+            padding: 4px 14px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-family: 'JetBrains Mono', monospace;
+            transition: border-color .15s, color .15s;
+            margin-left: 4px;
+        }
+
+        .skills-view-all:hover {
+            border-color: var(--gold-dim);
+            color: var(--text);
+        }
+
+        .empty-state,
+        .load-state {
+            text-align: center;
+            padding: 50px 20px;
+            color: var(--muted);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12.5px;
+            grid-column: 1 / -1;
+            line-height: 1.7;
+        }
+
+        .load-state code {
+            background: var(--card);
+            border: 1px solid var(--line-strong);
+            padding: 2px 7px;
+            border-radius: 5px;
+            color: var(--gold);
+        }
+
+        footer {
+            margin-top: 28px;
+            padding-top: 16px;
+            border-top: 1px solid var(--line);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        #resetBtn {
+            background: transparent;
+            border: 1px solid var(--line-strong);
+            color: var(--muted);
+            padding: 8px 14px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-family: 'JetBrains Mono', monospace;
+            transition: border-color .15s, color .15s;
+        }
+
+        #resetBtn:hover {
+            border-color: var(--gold-dim);
+            color: var(--gold);
+        }
+
+        .credit {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10.5px;
+            color: var(--muted-dim);
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            background: #fff;
+            color: #0B1220;
+            padding: 9px 16px;
+            border-radius: 999px;
+            font-size: 12.5px;
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 600;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity .2s ease, transform .2s ease;
+            z-index: 100;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* ── MODAL ── */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: var(--modal-overlay);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 200;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity .25s ease;
+            padding: 20px;
+        }
+
+        .modal-overlay.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal {
+            background: var(--sidebar);
+            border: 1px solid var(--line-strong);
+            border-radius: var(--radius);
+            max-width: 720px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 28px 32px 32px;
+            box-shadow: 0 24px 48px rgba(0, 0, 0, 0.6);
+            transform: scale(0.96) translateY(12px);
+            transition: transform .25s ease, opacity .25s ease;
+            opacity: 0;
+            position: relative;
+        }
+
+        .modal-overlay.open .modal {
+            transform: scale(1) translateY(0);
+            opacity: 1;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 14px;
+            right: 16px;
+            background: transparent;
+            border: none;
+            color: var(--muted-dim);
+            font-size: 22px;
+            line-height: 1;
+            padding: 4px 8px;
+            border-radius: 6px;
+            transition: color .15s, background .15s;
+            cursor: pointer;
+        }
+
+        .modal-close:hover {
+            color: var(--text);
+            background: rgba(231, 226, 211, 0.06);
+        }
+
+        .modal .modal-badge-row {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+        }
+
+        .modal .modal-header-row {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 6px;
+        }
+
+        .modal .modal-favicon {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            background: var(--card);
+            border: 1px solid var(--line-strong);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            overflow: hidden;
+        }
+
+        .modal .modal-favicon img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .modal h2 {
+            font-family: 'Spectral', serif;
+            font-size: 21px;
+            color: #fff;
+            margin: 0;
+            padding-right: 32px;
+        }
+
+        .modal .modal-sub {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            color: var(--muted-dim);
+            margin-bottom: 14px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px 16px;
+        }
+
+        .modal .modal-sub span {
+            color: var(--muted);
+        }
+
+        .modal .modal-desc {
+            font-size: 14px;
+            line-height: 1.65;
+            color: var(--text);
+            margin-bottom: 16px;
+        }
+
+        .modal .modal-section {
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 1px solid var(--line);
+        }
+
+        .modal .modal-section-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.07em;
+            color: var(--gold);
+            margin-bottom: 6px;
+        }
+
+        .modal .modal-section p {
+            font-size: 13.5px;
+            color: var(--text);
+            line-height: 1.7;
+            margin: 0 0 6px 0;
+        }
+
+        .modal .modal-section .code-block {
+            background: var(--card);
+            padding: 14px 16px;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-size: 12.5px;
+            color: var(--muted);
+            border: 1px solid var(--line-strong);
+            font-family: 'JetBrains Mono', monospace;
+            white-space: pre-wrap;
+            word-break: break-word;
+            line-height: 1.6;
+            margin: 6px 0 0 0;
+        }
+
+        .modal .modal-section .code-block code {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12.5px;
+            color: var(--text);
+        }
+
+        .modal .modal-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px 24px;
+            background: var(--card);
+            border-radius: 9px;
+            padding: 14px 18px;
+            margin: 16px 0 18px;
+            border: 1px solid var(--line);
+        }
+
+        .modal .modal-meta-item {
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        .modal .modal-meta-item strong {
+            display: block;
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--muted-dim);
+            margin-bottom: 2px;
+            font-weight: 600;
+        }
+
+        .modal .modal-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 4px;
+            align-items: center;
+        }
+
+        .modal .modal-actions .btn-primary {
+            background: var(--gold);
+            color: #0B1220;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 999px;
+            font-weight: 600;
+            font-size: 13px;
+            transition: background .15s, transform .1s;
+        }
+
+        .modal .modal-actions .btn-primary:hover {
+            background: #d4a832;
+            transform: scale(1.01);
+        }
+
+        .modal .modal-actions .btn-secondary {
+            background: transparent;
+            color: var(--muted);
+            border: 1px solid var(--line-strong);
+            padding: 10px 20px;
+            border-radius: 999px;
+            font-size: 13px;
+            transition: border-color .15s, color .15s;
+        }
+
+        .modal .modal-actions .btn-secondary:hover {
+            border-color: var(--gold-dim);
+            color: var(--text);
+        }
+
+        .modal .modal-check {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            color: var(--muted-dim);
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .modal .modal-check input {
+            accent-color: var(--gold);
+            width: 15px;
+            height: 15px;
+            cursor: pointer;
+        }
+
+        .modal .modal-context {
+            font-size: 11.5px;
+            color: var(--muted-dim);
+            margin-top: 14px;
+            padding-top: 14px;
+            border-top: 1px solid var(--line);
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .modal .skill-related {
+            margin-top: 14px;
+            padding-top: 14px;
+            border-top: 1px solid var(--line);
+        }
+
+        .modal .skill-related-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.07em;
+            color: var(--muted-dim);
+            margin-bottom: 8px;
+        }
+
+        .modal .skill-related-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px 10px;
+            font-size: 12.5px;
+            color: var(--muted);
+        }
+
+        .modal .skill-related-list .rel-item {
+            color: var(--text);
+            background: rgba(231, 226, 211, 0.04);
+            padding: 2px 10px;
+            border-radius: 999px;
+            border: 1px solid var(--line-strong);
+            font-size: 11px;
+            cursor: default;
+        }
+
+        .modal .skills-overview-full .skills-cat {
+            margin-bottom: 16px;
+        }
+
+        .modal .skills-overview-full .skills-cat-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.07em;
+            color: var(--muted-dim);
+            margin-bottom: 6px;
+        }
+
+        .modal .skills-overview-full .skill-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .modal .skills-overview-full .skill-chip {
+            font-size: 11px;
+            padding: 4px 12px;
+        }
+
+        /* ── responsive ── */
+        @media (max-width: 980px) {
+            .stats-row {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .resource-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 760px) {
+            .app {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+                border-right: none;
+                border-bottom: 1px solid var(--line);
+            }
+
+            .main {
+                padding: 20px 16px 40px;
+            }
+
+            .stats-row,
+            .resource-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .capstone-card {
+                flex-direction: column;
+            }
+
+            .modal {
+                padding: 20px 18px 24px;
+            }
+
+            .modal h2 {
+                font-size: 18px;
+            }
+
+            .modal .modal-header-row {
+                gap: 10px;
+            }
+
+            .modal .modal-section .code-block {
+                font-size: 11px;
+                padding: 10px 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="app">
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-mark">φ</div>
+                <div class="brand-text">DS Learning System<span>Senior Engineer Track</span></div>
+            </div>
+
+            <div class="overall-progress">
+                <div class="label"><span>Overall Progress</span><span id="overallPct"></span></div>
+                <div class="num" id="overallNum">0%</div>
+                <div class="track">
+                    <div class="fill" id="overallFill"></div>
+                </div>
+                <div class="hours-sub" id="hoursSub"></div>
+            </div>
+
+            <div class="nav-label">Phases</div>
+            <div id="phaseNav"></div>
+        </aside>
+
+        <!-- MAIN -->
+        <main class="main">
+            <div class="topbar">
+                <h1 id="phaseTitle">Loading curriculum…</h1>
+                <div class="phase-meta" id="phaseMeta"></div>
+                <p class="phase-goal" id="phaseGoal"></p>
+            </div>
+
+            <div class="stats-row" id="statsRow"></div>
+
+            <div class="controls">
+                <div class="search-box">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#E8B93E" stroke-width="2">
+                        <circle cx="11" cy="11" r="7" />
+                        <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                    </svg>
+                    <input id="searchInput" type="text" placeholder="Search resources…">
+                </div>
+                <select id="typeSelect"></select>
+                <select id="sortSelect">
+                    <option value="default">Sort: Default</option>
+                    <option value="title">Sort: Title A–Z</option>
+                    <option value="time-asc">Sort: Shortest first</option>
+                    <option value="time-desc">Sort: Longest first</option>
+                </select>
+            </div>
+
+            <div id="capstoneZone"></div>
+            <div id="skillsZone"></div>
+
+            <div id="resultMeta"></div>
+            <div id="moduleContainer">
+                <div class="load-state">Loading data.json…</div>
+            </div>
+
+            <footer>
+                <span class="credit">φ = 1.618 · progress saved locally</span>
+                <button id="resetBtn">Reset progress</button>
+            </footer>
+        </main>
+    </div>
+
+    <!-- ─── MODAL ─── -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal" role="dialog" aria-modal="true">
+            <button class="modal-close" id="modalClose" aria-label="Close">&times;</button>
+            <div class="modal-badge-row" id="modalBadges"></div>
+            <div class="modal-header-row" id="modalHeaderRow">
+                <div class="modal-favicon" id="modalFavicon"><img src="" alt="favicon" id="modalFaviconImg" /></div>
+                <h2 id="modalTitle"></h2>
+            </div>
+            <div class="modal-sub" id="modalSub"></div>
+            <p class="modal-desc" id="modalDesc"></p>
+            <div id="modalExtraSections"></div>
+            <div class="modal-meta" id="modalMeta"></div>
+            <div class="modal-actions" id="modalActions">
+                <a href="#" id="modalLink" target="_blank" rel="noopener" class="btn-primary">Open Resource →</a>
+                <label class="modal-check"><input type="checkbox" id="modalCheck"> Mark explored</label>
+                <button class="btn-secondary" id="modalCopyLink">Copy link</button>
+            </div>
+            <div class="modal-context" id="modalContext"></div>
+            <div class="skill-related" id="skillRelated" style="display:none;">
+                <div class="skill-related-label">Taught in these modules</div>
+                <div class="skill-related-list" id="skillModuleList"></div>
+            </div>
+            <div class="skills-overview-full" id="skillsOverviewFull" style="display:none;"></div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast">Copied</div>
+
+    <script>
+        (function () {
+            "use strict";
+
+            var DATA = null;
+            var STORAGE_KEY = "ds-lms-progress-v4";
+            var state = { phase: "all", type: "all", query: "", sort: "default" };
+
+            // ── load data ──
+            fetch('data.json')
+                .then(function (res) {
+                    if (!res.ok) throw new Error('HTTP ' + res.status);
+                    return res.json();
+                })
+                .then(function (json) {
+                    DATA = json;
+                    init();
+                })
+                .catch(function (err) { showLoadError(err); });
+
+            function showLoadError(err) {
+                document.getElementById('moduleContainer').innerHTML =
+                    '<div class="load-state">' +
+                    '<strong style="color:var(--red)">Could not load data.json</strong> (' + (err && err.message || 'fetch failed') +
+                    ')<br><br>Make sure <code>data.json</code> is in the same folder and you\'re using a local server.<br>' +
+                    'Run: <code>python -m http.server 8000</code>' +
+                    '</div>';
+                document.getElementById('phaseTitle').textContent = '⛔ Load error';
+            }
+
+            // ── storage ──
+            function loadDone() { try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; } catch (_) { return {}; } }
+
+            function saveDone(d) { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(d)); } catch (_) { } }
+
+            // ── helpers ──
+            function allResources() {
+                var out = [];
+                DATA.phases.forEach(function (p) {
+                    p.modules.forEach(function (m) {
+                        m.resources.forEach(function (r) {
+                            out.push(Object.assign({}, r, {
+                                phaseId: p.id,
+                                phaseTitle: p.title,
+                                phaseOrder: p.order,
+                                moduleId: m.id,
+                                moduleTitle: m.title,
+                                moduleSkills: m.skills || []
+                            }));
+                        });
+                    });
+                });
+                return out;
+            }
+
+            function phaseById(id) { return DATA.phases.find(function (p) { return p.id === id; }); }
+
+            function domainOf(url) { try { return new URL(url).hostname.replace('www.', ''); } catch (_) { return url; } }
+
+            function fmtHours(min) { var h = min / 60; return (h % 1 === 0 ? h : h.toFixed(1)) + 'h'; }
+
+            function skillById(id) { return DATA.skills.find(function (s) { return s.id === id; }); }
+
+            function modulesForSkill(skillId) {
+                var result = [];
+                DATA.phases.forEach(function (p) {
+                    p.modules.forEach(function (m) {
+                        if (m.skills && m.skills.indexOf(skillId) !== -1) {
+                            result.push({ phase: p, module: m });
+                        }
+                    });
+                });
+                return result;
+            }
+
+            // ── init ──
+            function init() {
+                renderTypeSelect();
+                render();
+            }
+
+            function renderTypeSelect() {
+                var types = Array.from(new Set(allResources().map(function (r) { return r.type; }))).sort();
+                var sel = document.getElementById('typeSelect');
+                sel.innerHTML = '<option value="all">All types</option>' + types.map(function (t) {
+                    return '<option value="' + t + '">' + t.replace(/-/g, ' ') + '</option>';
+                }).join('');
+                sel.addEventListener('change', function (e) {
+                    state.type = e.target.value;
+                    render();
+                });
+            }
+
+            // ── sidebar ──
+            function renderPhaseNav() {
+                var nav = document.getElementById('phaseNav');
+                nav.innerHTML = "";
+                var done = loadDone();
+
+                var allBtn = document.createElement('button');
+                allBtn.className = 'phase-item' + (state.phase === 'all' ? ' active' : '');
+                allBtn.innerHTML = '<span class="phase-num">*</span><span class="ptitle">All Phases</span><span class="pcount">' +
+                    allResources().length + '</span>';
+                allBtn.addEventListener('click', function () {
+                    state.phase = 'all';
+                    render();
+                });
+                nav.appendChild(allBtn);
+
+                DATA.phases.slice().sort(function (a, b) { return a.order - b.order; }).forEach(function (p) {
+                    var resList = [];
+                    p.modules.forEach(function (m) { resList = resList.concat(m.resources); });
+                    var doneCount = resList.filter(function (r) { return done[r.id]; }).length;
+                    var complete = resList.length > 0 && doneCount === resList.length;
+                    var pct = resList.length ? Math.round((doneCount / resList.length) * 100) : 0;
+
+                    var wrap = document.createElement('div');
+                    var btn = document.createElement('button');
+                    btn.className = 'phase-item' + (state.phase === p.id ? ' active' : '') + (complete ? ' complete' : '');
+                    btn.innerHTML =
+                        '<span class="phase-num">' + (complete ? '✓' : p.order) + '</span>' +
+                        '<span class="ptitle">' + p.title + '</span>' +
+                        '<span class="pcount">' + doneCount + '/' + resList.length + '</span>';
+                    btn.addEventListener('click', function () {
+                        state.phase = p.id;
+                        render();
+                    });
+                    wrap.appendChild(btn);
+
+                    var track = document.createElement('div');
+                    track.className = 'phase-mini-track';
+                    track.innerHTML = '<div class="phase-mini-fill" style="width:' + pct + '%"></div>';
+                    wrap.appendChild(track);
+                    nav.appendChild(wrap);
+                });
+            }
+
+            // ── filter ──
+            function getFiltered() {
+                var q = state.query.trim().toLowerCase();
+                var list = allResources().filter(function (r) {
+                    if (state.phase !== 'all' && r.phaseId !== state.phase) return false;
+                    if (state.type !== 'all' && r.type !== state.type) return false;
+                    if (q) {
+                        var hay = (r.title + ' ' + r.desc + ' ' + (r.tags || []).join(' ') + ' ' + r.type + ' ' + (r
+                            .definition || '')).toLowerCase();
+                        if (hay.indexOf(q) === -1) return false;
+                    }
+                    return true;
+                });
+                if (state.sort === 'title') list.sort(function (a, b) { return a.title.localeCompare(b.title); });
+                else if (state.sort === 'time-asc') list.sort(function (a, b) {
+                    return a.estimated_minutes - b
+                        .estimated_minutes;
+                });
+                else if (state.sort === 'time-desc') list.sort(function (a, b) {
+                    return b.estimated_minutes - a
+                        .estimated_minutes;
+                });
+                return list;
+            }
+
+            // ── stats ──
+            function renderStats(filtered) {
+                var done = loadDone();
+                var all = allResources();
+                var totalDone = all.filter(function (r) { return done[r.id]; }).length;
+                var officialCount = all.filter(function (r) { return r.official; }).length;
+                var pct = all.length ? Math.round((totalDone / all.length) * 100) : 0;
+                var totalMinutes = all.reduce(function (s, r) { return s + r.estimated_minutes; }, 0);
+                var doneMinutes = all.filter(function (r) { return done[r.id]; }).reduce(function (s, r) {
+                    return s + r
+                        .estimated_minutes;
+                }, 0);
+
+                document.getElementById('overallNum').textContent = pct + '%';
+                document.getElementById('overallFill').style.width = pct + '%';
+                document.getElementById('overallPct').textContent = totalDone + '/' + all.length;
+                document.getElementById('hoursSub').textContent = fmtHours(doneMinutes) + ' of ' + fmtHours(totalMinutes) +
+                    ' logged';
+
+                var el = document.getElementById('statsRow');
+                el.innerHTML =
+                    '<div class="stat-card"><div class="label">Total Resources</div><div class="value">' + all.length +
+                    '</div><div class="sub">across ' + DATA.phases.length + ' phases</div></div>' +
+                    '<div class="stat-card"><div class="label">Official</div><div class="value">' + officialCount +
+                    '</div><div class="sub">of ' + all.length + ' total</div></div>' +
+                    '<div class="stat-card"><div class="label">Showing</div><div class="value">' + filtered.length +
+                    '</div><div class="sub">matching filters</div></div>' +
+                    '<div class="stat-card"><div class="label">Est. Total</div><div class="value">' + fmtHours(
+                        totalMinutes) + '</div><div class="sub">' + fmtHours(doneMinutes) + ' done</div></div>';
+            }
+
+            // ── skills ──
+            function renderSkills() {
+                var done = loadDone();
+                var zone = document.getElementById('skillsZone');
+
+                var skillStatus = {};
+                DATA.skills.forEach(function (s) { skillStatus[s.id] = { total: 0, done: 0 }; });
+
+                DATA.phases.forEach(function (p) {
+                    p.modules.forEach(function (m) {
+                        var moduleResources = m.resources;
+                        var moduleDoneCount = moduleResources.filter(function (r) { return done[r.id]; }).length;
+                        (m.skills || []).forEach(function (sid) {
+                            if (!skillStatus[sid]) return;
+                            skillStatus[sid].total += moduleResources.length;
+                            skillStatus[sid].done += moduleDoneCount;
+                        });
+                    });
+                });
+
+                var unlockedCount = DATA.skills.filter(function (s) {
+                    var st = skillStatus[s.id];
+                    return st.total > 0 && st.done === st.total;
+                }).length;
+                var totalSkills = DATA.skills.length;
+
+                var allSkills = DATA.skills.slice().sort(function (a, b) { return a.category.localeCompare(b.category); });
+                var displayChips = allSkills.slice(0, 8);
+                var remaining = allSkills.length - 8;
+
+                var chipsHtml = displayChips.map(function (s) {
+                    var st = skillStatus[s.id];
+                    var cls = st.total > 0 && st.done === st.total ? 'unlocked' : (st.done > 0 ? 'partial' : '');
+                    return '<span class="skill-chip ' + cls + '" data-skill-id="' + s.id + '">' + s.name +
+                        '</span>';
+                }).join('');
+
+                var viewAllHtml = '<button class="skills-view-all" id="viewAllSkillsBtn">' +
+                    (remaining > 0 ? '+' + remaining + ' more' : 'View all') + '</button>';
+
+                zone.innerHTML =
+                    '<div class="skills-panel">' +
+                    '<div class="skills-panel-head">' +
+                    '<h3>Skills Coverage</h3>' +
+                    '<span class="mono" style="font-size:11px;color:var(--muted-dim)">' + unlockedCount + '/' +
+                    totalSkills + ' unlocked</span>' +
+                    '</div>' +
+                    '<div class="skills-compact-row">' + chipsHtml + viewAllHtml + '</div>' +
+                    '</div>';
+
+                document.querySelectorAll('.skill-chip[data-skill-id]').forEach(function (el) {
+                    el.addEventListener('click', function (e) {
+                        e.stopPropagation();
+                        openSkillModal(this.getAttribute('data-skill-id'));
+                    });
+                });
+                document.getElementById('viewAllSkillsBtn').addEventListener('click', function (e) {
+                    e.stopPropagation();
+                    openSkillsOverviewModal(skillStatus);
+                });
+            }
+
+            // ── capstone ──
+            function renderCapstone() {
+                var zone = document.getElementById('capstoneZone');
+                if (state.phase === 'all') { zone.innerHTML = ''; return; }
+                var p = phaseById(state.phase);
+                if (!p || !p.capstone) { zone.innerHTML = ''; return; }
+                var c = p.capstone;
+                var skillNames = (c.skills || []).map(function (id) { var s = skillById(id); return s ? s.name : id; });
+                zone.innerHTML =
+                    '<div class="capstone-card">' +
+                    '<div>' +
+                    '<div class="cap-label">Capstone — Phase ' + p.order + '</div>' +
+                    '<h3>' + c.title + '</h3>' +
+                    '<p>' + c.description + '</p>' +
+                    '<div class="deliverable">📦 ' + c.deliverable + '</div>' +
+                    '</div>' +
+                    '<div class="capstone-skills">' + skillNames.map(function (n) {
+                        return '<span class="badge">' + n + '</span>';
+                    }).join('') + '</div>' +
+                    '</div>';
+            }
+
+            // ── modules ──
+            function renderModules(filtered) {
+                var done = loadDone();
+                var container = document.getElementById('moduleContainer');
+                container.innerHTML = "";
+
+                if (filtered.length === 0) {
+                    container.innerHTML = '<div class="empty-state">No resources match your filters.</div>';
+                    return;
+                }
+
+                var phasesToShow = state.phase === 'all' ? DATA.phases.slice().sort(function (a, b) {
+                    return a.order - b
+                        .order;
+                }) : [phaseById(state.phase)];
+
+                phasesToShow.forEach(function (p) {
+                    p.modules.forEach(function (m) {
+                        var moduleFiltered = filtered.filter(function (r) {
+                            return r.moduleId === m.id && r
+                                .phaseId === p.id;
+                        });
+                        if (moduleFiltered.length === 0) return;
+
+                        var doneInModule = m.resources.filter(function (r) { return done[r.id]; }).length;
+
+                        var block = document.createElement('div');
+                        block.className = 'module-block';
+
+                        var skillsHtml = (m.skills || []).map(function (sid) {
+                            var s = skillById(sid);
+                            return s ? '<span class="tag">' + s.name + '</span>' : '';
+                        }).join('');
+
+                        block.innerHTML =
+                            '<div class="module-head">' +
+                            '<h2>' + (state.phase === 'all' ? 'P' + p.order + ' · ' : '') + m.title +
+                            '</h2>' +
+                            '<span class="module-progress">' + doneInModule + '/' + m.resources.length +
+                            ' explored</span>' +
+                            '</div>' +
+                            '<p class="module-desc">' + m.description + '</p>' +
+                            (skillsHtml ? '<div class="module-meta-tags">' + skillsHtml + '</div>' : '');
+
+                        var grid = document.createElement('div');
+                        grid.className = 'resource-grid';
+
+                        moduleFiltered.forEach(function (r) {
+                            var isDone = !!done[r.id];
+                            var card = document.createElement('article');
+                            card.className = 'card' + (isDone ? ' explored' : '');
+                            card.innerHTML =
+                                '<div class="card-head">' +
+                                '<div>' +
+                                '<span class="card-title">' + r.title + '</span>' +
+                                '<div class="card-domain">' + domainOf(r.url) + '</div>' +
+                                '</div>' +
+                                '<button class="icon-btn copy-btn" title="Copy link">⧉</button>' +
+                                '</div>' +
+                                '<div class="card-desc">' + r.desc + '</div>' +
+                                '<div class="card-meta-row">' +
+                                '<div class="badge-row">' +
+                                '<span class="badge' + (r.official ? ' official' : '') + '">' + r.type +
+                                '</span>' +
+                                '<span class="badge time">' + fmtHours(r.estimated_minutes) + '</span>' +
+                                '</div>' +
+                                '<label class="check"><input type="checkbox" class="explore-cb" ' + (
+                                    isDone ? 'checked' : '') + '> explored</label>' +
+                                '</div>';
+
+                            card.querySelector('.explore-cb').addEventListener('change', function (e) {
+                                e.stopPropagation();
+                                var d = loadDone();
+                                d[r.id] = e.target.checked;
+                                saveDone(d);
+                                render();
+                            });
+
+                            card.querySelector('.copy-btn').addEventListener('click', function (e) {
+                                e.stopPropagation();
+                                copyToClipboard(r.url, 'Link copied');
+                            });
+
+                            card.addEventListener('click', function (e) {
+                                var target = e.target;
+                                if (target.closest('.explore-cb') || target.closest('.copy-btn')) return;
+                                openResourceModal(r);
+                            });
+
+                            grid.appendChild(card);
+                        });
+
+                        block.appendChild(grid);
+                        container.appendChild(block);
+                    });
+                });
+            }
+
+            // ── toast ──
+            function showToast(msg) {
+                var t = document.getElementById('toast');
+                t.textContent = msg;
+                t.classList.add('show');
+                clearTimeout(showToast._id);
+                showToast._id = setTimeout(function () { t.classList.remove('show'); }, 1600);
+            }
+
+            function copyToClipboard(text, successMsg) {
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(text).then(function () { showToast(successMsg || 'Copied'); });
+                } else {
+                    showToast(text);
+                }
+            }
+
+            // ── MODAL ──
+            var modalOverlay = document.getElementById('modalOverlay');
+            var modalTitle = document.getElementById('modalTitle');
+            var modalSub = document.getElementById('modalSub');
+            var modalDesc = document.getElementById('modalDesc');
+            var modalBadges = document.getElementById('modalBadges');
+            var modalMeta = document.getElementById('modalMeta');
+            var modalLink = document.getElementById('modalLink');
+            var modalCheck = document.getElementById('modalCheck');
+            var modalContext = document.getElementById('modalContext');
+            var modalCopyLink = document.getElementById('modalCopyLink');
+            var modalClose = document.getElementById('modalClose');
+            var modalActions = document.getElementById('modalActions');
+            var skillRelated = document.getElementById('skillRelated');
+            var skillModuleList = document.getElementById('skillModuleList');
+            var skillsOverviewFull = document.getElementById('skillsOverviewFull');
+            var modalFaviconImg = document.getElementById('modalFaviconImg');
+            var modalFavicon = document.getElementById('modalFavicon');
+            var modalHeaderRow = document.getElementById('modalHeaderRow');
+            var modalExtraSections = document.getElementById('modalExtraSections');
+
+            function resetModal() {
+                modalActions.style.display = 'flex';
+                modalLink.style.display = 'inline-block';
+                modalCheck.closest('.modal-check').style.display = 'flex';
+                modalCopyLink.style.display = 'inline-block';
+                skillRelated.style.display = 'none';
+                skillsOverviewFull.style.display = 'none';
+                modalFavicon.style.display = 'flex';
+                modalFaviconImg.src = '';
+                modalHeaderRow.style.display = 'flex';
+                modalSub.innerHTML = '';
+                modalMeta.innerHTML = '';
+                modalContext.textContent = '';
+                modalBadges.innerHTML = '';
+                modalLink.href = '#';
+                modalTitle.textContent = '';
+                modalDesc.textContent = '';
+                modalExtraSections.innerHTML = '';
+            }
+
+            function renderExtraSections(item) {
+                var html = '';
+                if (item.definition) {
+                    html += '<div class="modal-section"><div class="modal-section-label">Definition</div><p>' + item
+                        .definition + '</p></div>';
+                }
+                if (item.examples) {
+                    html += '<div class="modal-section"><div class="modal-section-label">Examples</div><div class="code-block"><code>' +
+                        item.examples + '</code></div></div>';
+                }
+                if (item.notes) {
+                    html += '<div class="modal-section"><div class="modal-section-label">Important Notes</div><p>' + item
+                        .notes + '</p></div>';
+                }
+                modalExtraSections.innerHTML = html;
+            }
+
+            function openResourceModal(r) {
+                resetModal();
+                var domain = domainOf(r.url);
+                var faviconUrl = 'https://www.google.com/s2/favicons?domain=' + domain + '&sz=64';
+                modalFaviconImg.src = faviconUrl;
+                modalFaviconImg.onerror = function () {
+                    this.style.display = 'none';
+                    modalFavicon.style.display = 'none';
+                };
+
+                modalTitle.textContent = r.title;
+                modalSub.innerHTML = '<span>' + domain + '</span><span>·</span><span>' + r.phaseTitle + ' · P' + r
+                    .phaseOrder + '</span>';
+                modalDesc.textContent = r.desc;
+                renderExtraSections(r);
+
+                var badges = '<span class="badge' + (r.official ? ' official' : '') + '">' + r.type + '</span>' +
+                    '<span class="badge time">' + fmtHours(r.estimated_minutes) + '</span>';
+                if (r.tags && r.tags.length) {
+                    r.tags.forEach(function (t) { badges += '<span class="badge">' + t + '</span>'; });
+                }
+                modalBadges.innerHTML = badges;
+
+                modalMeta.innerHTML =
+                    '<div class="modal-meta-item"><strong>Phase</strong>' + r.phaseTitle + ' (P' + r.phaseOrder +
+                    ')</div>' +
+                    '<div class="modal-meta-item"><strong>Module</strong>' + r.moduleTitle + '</div>' +
+                    '<div class="modal-meta-item"><strong>Time</strong>' + fmtHours(r.estimated_minutes) + '</div>';
+
+                modalLink.href = r.url;
+                var done = loadDone();
+                modalCheck.checked = !!done[r.id];
+                modalCheck.onchange = function () {
+                    var d = loadDone();
+                    d[r.id] = modalCheck.checked;
+                    saveDone(d);
+                    render();
+                };
+                modalContext.textContent = r.official ? '✓ Official resource' : 'Community resource';
+                modalCopyLink.onclick = function (e) {
+                    e.preventDefault();
+                    copyToClipboard(r.url, 'Link copied');
+                };
+
+                modalOverlay.classList.add('open');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function openSkillModal(skillId) {
+                var skill = skillById(skillId);
+                if (!skill) return;
+                resetModal();
+
+                modalFavicon.style.display = 'none';
+                modalHeaderRow.style.display = 'none';
+                modalTitle.textContent = skill.name;
+                modalSub.innerHTML = '<span>' + skill.category + '</span>';
+                modalDesc.textContent = skill.description || 'No description available.';
+                renderExtraSections(skill);
+
+                var done = loadDone();
+                var skillStatus = { total: 0, done: 0 };
+                DATA.phases.forEach(function (p) {
+                    p.modules.forEach(function (m) {
+                        var moduleResources = m.resources;
+                        var moduleDoneCount = moduleResources.filter(function (r) { return done[r.id]; })
+                            .length;
+                        if (m.skills && m.skills.indexOf(skillId) !== -1) {
+                            skillStatus.total += moduleResources.length;
+                            skillStatus.done += moduleDoneCount;
+                        }
+                    });
+                });
+                var statusText = skillStatus.total > 0 && skillStatus.done === skillStatus.total ? '✅ Unlocked' :
+                    (skillStatus.done > 0 ? '🟡 In progress' : '🔒 Locked');
+                modalBadges.innerHTML = '<span class="badge">' + statusText + '</span>';
+
+                var modules = modulesForSkill(skillId);
+                modalMeta.innerHTML =
+                    '<div class="modal-meta-item"><strong>Category</strong>' + skill.category + '</div>' +
+                    '<div class="modal-meta-item"><strong>Taught in</strong>' + modules.length + ' module' + (
+                        modules.length !== 1 ? 's' : '') + '</div>' +
+                    '<div class="modal-meta-item"><strong>Progress</strong>' + skillStatus.done + '/' + skillStatus
+                        .total + ' resources</div>';
+
+                modalActions.style.display = 'none';
+                modalLink.style.display = 'none';
+                modalCheck.closest('.modal-check').style.display = 'none';
+                modalCopyLink.style.display = 'none';
+
+                skillRelated.style.display = 'block';
+                skillModuleList.innerHTML = modules.length ? modules.map(function (item) {
+                    return '<span class="rel-item">P' + item.phase.order + ' · ' + item.module.title +
+                        '</span>';
+                }).join('') : '<span class="rel-item" style="color:var(--muted-dim);">Not yet taught</span>';
+
+                modalContext.textContent = 'Click a skill chip to see details.';
+                modalOverlay.classList.add('open');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function openSkillsOverviewModal(skillStatus) {
+                resetModal();
+                modalFavicon.style.display = 'none';
+                modalHeaderRow.style.display = 'none';
+                modalTitle.textContent = 'All Skills Coverage';
+                modalSub.innerHTML = '<span>' + DATA.skills.length + ' skills</span>';
+                modalDesc.textContent = '';
+
+                modalActions.style.display = 'none';
+                modalLink.style.display = 'none';
+                modalCheck.closest('.modal-check').style.display = 'none';
+                modalCopyLink.style.display = 'none';
+                skillRelated.style.display = 'none';
+                modalContext.textContent = 'Click any skill to see details.';
+
+                var byCategory = {};
+                DATA.skills.forEach(function (s) {
+                    byCategory[s.category] = byCategory[s.category] || [];
+                    byCategory[s.category].push(s);
+                });
+
+                var html = '';
+                Object.keys(byCategory).sort().forEach(function (cat) {
+                    var chips = byCategory[cat].map(function (s) {
+                        var st = skillStatus[s.id];
+                        var cls = st.total > 0 && st.done === st.total ? 'unlocked' : (st.done > 0 ?
+                            'partial' : '');
+                        return '<span class="skill-chip ' + cls + '" data-skill-id="' + s.id +
+                            '" style="cursor:pointer;">' + s.name + '</span>';
+                    }).join('');
+                    html += '<div class="skills-cat"><div class="skills-cat-label">' + cat +
+                        '</div><div class="skill-chips">' + chips + '</div></div>';
+                });
+
+                skillsOverviewFull.innerHTML = html;
+                skillsOverviewFull.style.display = 'block';
+                skillsOverviewFull.querySelectorAll('.skill-chip[data-skill-id]').forEach(function (el) {
+                    el.addEventListener('click', function (e) {
+                        e.stopPropagation();
+                        var sid = this.getAttribute('data-skill-id');
+                        closeModal();
+                        setTimeout(function () { openSkillModal(sid); }, 150);
+                    });
+                });
+
+                modalOverlay.classList.add('open');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeModal() {
+                modalOverlay.classList.remove('open');
+                document.body.style.overflow = '';
+            }
+
+            modalClose.addEventListener('click', closeModal);
+            modalOverlay.addEventListener('click', function (e) {
+                if (e.target === modalOverlay) closeModal();
+            });
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape' && modalOverlay.classList.contains('open')) closeModal();
+            });
+
+            // ── master render ──
+            function render() {
+                renderPhaseNav();
+                var filtered = getFiltered();
+                renderStats(filtered);
+                renderSkills();
+                renderCapstone();
+
+                if (state.phase === 'all') {
+                    document.getElementById('phaseTitle').textContent = DATA.meta.title || 'Data Science Curriculum';
+                    document.getElementById('phaseGoal').textContent = DATA.meta.description || '';
+                    document.getElementById('phaseMeta').innerHTML = '';
+                } else {
+                    var p = phaseById(state.phase);
+                    if (p) {
+                        document.getElementById('phaseTitle').textContent = 'Phase ' + p.order + ' — ' + p.title;
+                        document.getElementById('phaseGoal').textContent = p.goal || '';
+                        var metaHtml = '';
+                        if (p.prerequisites && p.prerequisites.length) {
+                            metaHtml += '<span><strong>Prerequisites:</strong> ' + p.prerequisites.map(function (id) {
+                                var s = skillById(id);
+                                return s ? s.name : id;
+                            }).join(', ') + '</span>';
+                        }
+                        if (p.key_concepts && p.key_concepts.length) {
+                            metaHtml += '<span><strong>Key concepts:</strong> ' + p.key_concepts.join(', ') +
+                                '</span>';
+                        }
+                        document.getElementById('phaseMeta').innerHTML = metaHtml;
+                    }
+                }
+
+                document.getElementById('resultMeta').textContent = filtered.length + ' resources shown';
+                renderModules(filtered);
+            }
+
+            // ── events ──
+            document.getElementById('searchInput').addEventListener('input', function (e) {
+                state.query = e.target.value;
+                render();
+            });
+            document.getElementById('sortSelect').addEventListener('change', function (e) {
+                state.sort = e.target.value;
+                render();
+            });
+            document.getElementById('resetBtn').addEventListener('click', function () {
+                if (confirm('Reset all progress?')) {
+                    localStorage.removeItem(STORAGE_KEY);
+                    render();
+                }
+            });
+
+        })();
+    </script>
+</body>
+
+</html>
